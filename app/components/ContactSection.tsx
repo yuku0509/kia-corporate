@@ -1,87 +1,58 @@
 'use client'
 
+import { Lines, Roll, SectionHead } from './ui'
+
+const FIELDS = [
+  { id: 'name', label: 'Name', ja: 'お名前', type: 'text', placeholder: '山田 太郎' },
+  { id: 'email', label: 'Email', ja: 'メールアドレス', type: 'email', placeholder: 'example@email.com' },
+] as const
+
+const input =
+  'mincho w-full bg-transparent border-b border-ink/25 py-4 text-lg placeholder:text-ink/30 outline-none focus:border-ink transition-colors duration-500'
+
 export function ContactSection() {
   return (
-    <section
-      id="contact"
-      className="min-h-screen flex flex-col justify-center py-32 px-8 md:px-12"
-    >
-      <div className="max-w-6xl mx-auto w-full">
-        {/* Section label */}
-        <div className="flex items-center gap-4 mb-16">
-          <span className="text-white/25 text-[11px] tracking-[0.5em] uppercase">06</span>
-          <div className="w-8 h-px bg-white/20" />
-          <span className="text-white/25 text-[11px] tracking-[0.5em] uppercase">Contact</span>
+    <section id="contact" className="px-4 md:px-8 py-24 md:py-28">
+      <SectionHead index="07" en="Contact" ja="お問い合わせ" />
+
+      <Lines
+        className="display text-[clamp(4.5rem,17vw,19rem)] mb-20 md:mb-32"
+        lines={['Let’s', <span key="i" className="italic pl-[1em]">kick in.</span>]}
+      />
+
+      <div className="grid grid-cols-12 gap-4">
+        <div className="col-span-12 md:col-span-4 mb-12 md:mb-0">
+          <p className="mincho text-base leading-[2.1] opacity-70 max-w-xs">
+            事業に関するご相談、取材・メディアのご依頼、採用に関するお問い合わせはこちらからお気軽にご連絡ください。
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-start">
-          {/* Left: heading */}
-          <div>
-            <h2
-              className="text-white font-thin mb-6"
-              style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', letterSpacing: '0.05em' }}
-            >
-              お問い合わせ
-            </h2>
-            <p className="text-white/35 text-sm leading-[2] font-light mb-12 max-w-sm">
-              事業に関するご相談、取材・メディアのご依頼、
-              採用に関するお問い合わせはこちらからお気軽にご連絡ください。
-            </p>
-          </div>
-
-          {/* Right: form placeholder */}
-          <form
-            className="flex flex-col gap-6"
-            onSubmit={(e) => e.preventDefault()}
-          >
-            <div className="flex flex-col gap-2">
-              <label className="text-white/30 text-[11px] tracking-[0.3em] uppercase">
-                お名前
-              </label>
-              <input
-                type="text"
-                placeholder="山田 太郎"
-                className="bg-transparent border-b border-white/15 py-3 text-white/70 text-sm font-light placeholder:text-white/20 outline-none focus:border-white/40 transition-colors duration-300"
-                data-cursor
-              />
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <label className="text-white/30 text-[11px] tracking-[0.3em] uppercase">
-                メールアドレス
-              </label>
-              <input
-                type="email"
-                placeholder="example@email.com"
-                className="bg-transparent border-b border-white/15 py-3 text-white/70 text-sm font-light placeholder:text-white/20 outline-none focus:border-white/40 transition-colors duration-300"
-                data-cursor
-              />
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <label className="text-white/30 text-[11px] tracking-[0.3em] uppercase">
-                メッセージ
-              </label>
-              <textarea
-                rows={4}
-                placeholder="お問い合わせ内容をご記入ください"
-                className="bg-transparent border-b border-white/15 py-3 text-white/70 text-sm font-light placeholder:text-white/20 outline-none focus:border-white/40 transition-colors duration-300 resize-none"
-                data-cursor
-              />
-            </div>
-
-            <button
-              type="submit"
-              data-cursor
-              className="self-start mt-4 flex items-center gap-5 group"
-            >
-              <span className="text-white/60 text-xs tracking-[0.45em] uppercase font-light group-hover:text-white transition-colors duration-300">
-                送信する
+        <form className="col-span-12 md:col-start-6 md:col-span-7 flex flex-col gap-10" onSubmit={(e) => e.preventDefault()}>
+          {FIELDS.map((f) => (
+            <label key={f.id} className="block">
+              <span className="label flex justify-between">
+                <span>{f.label}:</span>
+                <span className="opacity-50 mincho normal-case tracking-normal">{f.ja}</span>
               </span>
-              <span className="w-8 h-px bg-white/30 group-hover:w-16 group-hover:bg-white transition-all duration-500" />
-            </button>
-          </form>
-        </div>
+              <input type={f.type} name={f.id} placeholder={f.placeholder} className={input} />
+            </label>
+          ))}
+          <label className="block">
+            <span className="label flex justify-between">
+              <span>Message:</span>
+              <span className="opacity-50 mincho normal-case tracking-normal">メッセージ</span>
+            </span>
+            <textarea name="message" rows={4} placeholder="お問い合わせ内容をご記入ください" className={`${input} resize-none`} />
+          </label>
+
+          <button
+            type="submit"
+            className="roll-host self-start flex items-center gap-4 bg-ink text-paper rounded-full px-8 py-4 label hover:scale-[1.03] transition-transform duration-500"
+          >
+            <Roll>Send — 送信する</Roll>
+            <span>→</span>
+          </button>
+        </form>
       </div>
     </section>
   )

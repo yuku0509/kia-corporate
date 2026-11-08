@@ -1,42 +1,38 @@
 'use client'
 
 import Link from 'next/link'
+import { Roll } from './ui'
 
 export function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/10 px-8 md:px-12 py-10">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        {/* Logo */}
-        <Link
-          href="/"
-          data-cursor
-          className="text-white/40 text-xs tracking-[0.4em] uppercase font-light hover:text-white/70 transition-colors duration-300"
-        >
-          株式会社KIA
-        </Link>
-
-        {/* Links */}
-        <nav className="flex items-center gap-8">
-          <Link
-            href="/privacy-policy"
-            data-cursor
-            className="text-white/25 text-[11px] tracking-[0.3em] uppercase font-light hover:text-white/50 transition-colors duration-300"
-          >
-            Privacy Policy
-          </Link>
-          <Link
-            href="/about-ceo"
-            data-cursor
-            className="text-white/25 text-[11px] tracking-[0.3em] uppercase font-light hover:text-white/50 transition-colors duration-300"
-          >
-            About CEO
-          </Link>
-        </nav>
-
-        {/* Copyright */}
-        <p className="text-white/20 text-[11px] tracking-[0.2em] font-light">
-          © {new Date().getFullYear()} KIA Inc. All rights reserved.
+    <footer className="bg-ink text-paper px-4 md:px-8 pt-20 pb-6 overflow-hidden">
+      <div className="label grid grid-cols-2 md:grid-cols-12 gap-4 mb-20">
+        <p className="col-span-2 md:col-span-4 mincho normal-case tracking-normal text-base leading-[2] opacity-80 max-w-sm">
+          株式会社KIAは、不動産・人材広告・キッチンカー・美容室の4事業で「答えは行動の先にある」を体現する会社です。
         </p>
+        <div className="md:col-start-7 md:col-span-2 flex flex-col gap-1">
+          <span className="opacity-50 mb-2">Location:</span>
+          <span>Shinagawa,</span>
+          <span>Tokyo, Japan</span>
+        </div>
+        <div className="md:col-span-2 flex flex-col gap-1">
+          <span className="opacity-50 mb-2">Links:</span>
+          <Link href="/about-ceo" className="roll-host"><Roll>About CEO</Roll></Link>
+          <Link href="/privacy-policy" className="roll-host"><Roll>Privacy Policy</Roll></Link>
+        </div>
+        <div className="md:col-span-2 flex flex-col gap-1">
+          <span className="opacity-50 mb-2">Contact:</span>
+          <a href="#contact" className="roll-host"><Roll>Form</Roll></a>
+        </div>
+      </div>
+
+      <p className="display text-center leading-[0.78] tracking-[-0.04em]" style={{ fontSize: '38vw' }} aria-hidden>
+        KIA
+      </p>
+
+      <div className="label flex justify-between border-t border-paper/25 pt-3 mt-4 opacity-70">
+        <span>© {new Date().getFullYear()} KIA Inc.</span>
+        <span>All rights reserved.</span>
       </div>
     </footer>
   )

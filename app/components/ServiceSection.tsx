@@ -1,92 +1,130 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Frame, SectionHead } from './ui'
+
+gsap.registerPlugin(ScrollTrigger)
+
 const SERVICES = [
   {
     index: '01',
-    en: 'Retail',
-    ja: '小売事業',
-    tagline: '消費者の「欲しい」を、ビジネスに変える。',
-    desc: '国内外の市場動向を深く読み解き、小売・EC領域での事業立案から実行まで一気通貫で支援。大手アパレル・食品・生活雑貨など多業種のクライアントと共に、売れる仕組みを構築します。',
-    items: ['ECサイト戦略・構築', 'リアル店舗のブランディング', '商品開発・仕入れ最適化', '販促施策の立案と実行'],
+    en: 'Real Estate',
+    ja: '不動産営業代行業',
+    desc: '居住用・事業用の賃貸仲介',
   },
   {
     index: '02',
-    en: 'Human Resources',
-    ja: '人材事業',
-    tagline: '人の可能性を、最大限に引き出す。',
-    desc: '「仕事ができる人」ではなく「本気で生きられる人」を増やすことが私たちのミッション。キャリア支援・採用コンサル・研修設計を通じて、個人と組織の双方が成長できる環境を創ります。',
-    items: ['採用戦略立案・実行支援', 'キャリアコーチング', '次世代リーダー育成プログラム', '組織開発コンサルティング'],
+    en: 'Recruitment Ads',
+    ja: '人材広告代理業',
+    desc: '正社員・SES・フリーランス営業の方向け',
   },
   {
     index: '03',
-    en: 'Regional Revitalization',
-    ja: '地方創生',
-    tagline: '地域の誇りを、全国のブランドへ。',
-    desc: '人口減少・産業衰退に直面する地方に、都市部のビジネスノウハウと人的ネットワークを持ち込む。地域固有の資源を磨き上げ、持続可能な経済循環モデルを共に設計します。',
-    items: ['地域ブランド戦略', '特産品のEC・流通支援', '移住・定住促進プロジェクト', '地域事業者の経営支援'],
+    en: 'Kitchen Car',
+    ja: 'キッチンカー事業',
+    desc: '全国の農家様から仕入れた食材を使用',
+  },
+  {
+    index: '04',
+    en: 'Hair Salon',
+    ja: '美容室',
+    desc: '非日常的空間、最新のヘアースタイル、オーガニック、リラクゼーション、サービスなどにこだわり、美と健康をコンセプトにトータルビューティサロンの展開を行って参ります',
   },
 ] as const
 
+// 縦スクロールに合わせて4事業が横に流れる（md 以上で pin、モバイルは縦積み）
 export function ServiceSection() {
+  const pinRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const progressRef = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 768px)', () => {
+      const track = trackRef.current
+      const pin = pinRef.current
+      if (!track || !pin) return
+      // 最後のカードの右端 + 余白 が画面右端に来るまで流す
+      const distance = () => {
+        const last = track.querySelector('article:last-of-type')
+        if (!last) return 0
+        const right = last.getBoundingClientRect().right - track.getBoundingClientRect().left
+        return right + window.innerWidth * 0.06 - window.innerWidth
+      }
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: pin,
+          start: 'top top',
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 0.6,
+          refreshPriority: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (progressRef.current) progressRef.current.style.transform = `scaleX(${self.progress})`
+          },
+        },
+      })
+    })
+    return () => mm.revert()
+  }, [])
+
   return (
-    <section
-      id="service"
-      className="min-h-screen flex flex-col justify-center py-32 px-8 md:px-12"
-    >
-      <div className="max-w-6xl mx-auto w-full">
-        {/* Label */}
-        <div className="flex items-center gap-4 mb-16">
-          <span className="text-white/25 text-[11px] tracking-[0.5em] uppercase">01</span>
-          <div className="w-8 h-px bg-white/20" />
-          <span className="text-white/25 text-[11px] tracking-[0.5em] uppercase">Service</span>
+    <section id="service">
+      {/* 見出しも pin の画面内に入れて、pin の前後に空白が出ないようにする */}
+      <div ref={pinRef} className="md:h-[100svh] flex flex-col pt-24 md:pt-20 md:pb-6 overflow-hidden">
+        <div className="px-4 md:px-8">
+          <SectionHead index="03" en="Service" ja="事業内容" />
         </div>
 
-        <h2
-          className="text-white font-thin mb-4"
-          style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', letterSpacing: '0.05em' }}
-        >
-          事業内容
-        </h2>
-        <p className="text-white/35 text-base font-light mb-20 max-w-lg leading-relaxed">
-          3つの事業領域で、個人・企業・地域の課題に向き合う。
-        </p>
+        <div ref={trackRef} className="flex flex-col md:flex-row md:flex-1 md:min-h-0 md:items-end gap-16 md:gap-[4vw] px-4 md:px-8">
+          {/* Intro card */}
+          <div className="md:w-[34vw] shrink-0">
+            <h2 className="display text-[clamp(3.5rem,9vw,10rem)]">
+              Four
+              <br />
+              <span className="italic">fields</span>
+              <sup className="label align-top ml-2">(04)</sup>
+            </h2>
+            <p className="mincho text-base leading-[2.1] opacity-70 mt-8 max-w-sm">
+              不動産、人材、食、美容。KIAは暮らしと働き方に寄り添う4つの事業を展開しています。
+            </p>
+          </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {SERVICES.map((s) => (
-            <div
-              key={s.index}
-              className="rounded flex flex-col gap-5 p-7"
-              style={{
-                background: 'rgba(255,255,255,0.04)',
-                backdropFilter: 'blur(6px)',
-                border: '1px solid rgba(255,255,255,0.08)',
-              }}
-            >
-              <div>
-                <span className="text-white/20 text-xs tracking-[0.4em] uppercase">{s.index}</span>
-                <p className="text-white/35 text-[11px] tracking-[0.3em] uppercase mt-3 mb-1">{s.en}</p>
-                <h3 className="text-white text-2xl font-light" style={{ letterSpacing: '0.05em' }}>
-                  {s.ja}
-                </h3>
+          {SERVICES.map((s, i) => (
+            <article key={s.index} className="group md:w-[26vw] shrink-0">
+              {/* デスクトップは画面の高さに合わせて写真の高さを決める（文字が画面外に出ないように） */}
+              <Frame
+                tone={i}
+                ratio={
+                  i % 2 === 0
+                    ? 'aspect-[4/5] md:aspect-auto md:h-[calc(100svh_-_33rem)]'
+                    : 'aspect-[1/1] md:aspect-auto md:h-[calc(100svh_-_38rem)]'
+                }
+                caption={`(Fig. ${s.index})`}
+                className="transition-[filter] duration-700 group-hover:brightness-125"
+              />
+              <div className="grid grid-cols-[auto_1fr] gap-x-4 mt-3 border-t border-ink/20 pt-3">
+                <span className="label">({s.index})</span>
+                <div>
+                  <h3 className="display text-[clamp(2.5rem,3.6vw,3.75rem)] transition-transform duration-700 group-hover:translate-x-2">
+                    {s.en}
+                  </h3>
+                  <p className="mincho text-lg tracking-[0.06em] mt-2">{s.ja}</p>
+                  <p className="mincho text-[15px] leading-[2] opacity-70 mt-3">{s.desc}</p>
+                </div>
               </div>
-
-              <p className="text-white/60 text-sm font-light italic">{s.tagline}</p>
-
-              <p className="text-white/40 text-sm leading-[1.9] font-light border-t border-white/10 pt-5">
-                {s.desc}
-              </p>
-
-              <ul className="flex flex-col gap-2 mt-1">
-                {s.items.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="text-white/25 mt-1.5 shrink-0">—</span>
-                    <span className="text-white/45 text-xs font-light leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </article>
           ))}
+        </div>
+
+        {/* Progress */}
+        <div className="hidden md:block mx-8 mt-8 h-px bg-ink/15 relative shrink-0">
+          <span ref={progressRef} className="absolute inset-0 bg-ink origin-left" style={{ transform: 'scaleX(0)' }} />
         </div>
       </div>
     </section>

@@ -1,69 +1,125 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { useLenis } from './LenisProvider'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useScrollTo } from './LenisProvider'
+import { ALL_SECTIONS, CATEGORIES, openMenu } from './sections'
+import { Roll } from './ui'
 
-const NAV_ITEMS = [
-  { label: 'Service',  id: 'service'  },
-  { label: 'Works',    id: 'works'    },
-  { label: 'Members',  id: 'members'  },
-  { label: 'Recruit',  id: 'recruit'  },
-  { label: 'Company',  id: 'company'  },
-  { label: 'Contact',  id: 'contact'  },
-] as const
-
-export function Header() {
-  const headerRef = useRef<HTMLElement>(null)
-  const lenis = useLenis()
-
+function useTokyoClock() {
+  const [time, setTime] = useState('--:--:--')
   useEffect(() => {
-    gsap.fromTo(
-      headerRef.current,
-      { opacity: 0, y: -16 },
-      { opacity: 1, y: 0, duration: 1.2, delay: 1.8, ease: 'power2.out' }
-    )
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Tokyo',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    })
+    const update = () => setTime(fmt.format(new Date()))
+    update()
+    const id = setInterval(update, 1000)
+    return () => clearInterval(id)
+  }, [])
+  return time
+}
+
+export function Header({ current }: { current: string | null }) {
+  const headerRef = useRef<HTMLElement>(null)
+  const scrollTo = useScrollTo()
+  const time = useTokyoClock()
+  const section = ALL_SECTIONS.find((s) => s.id === current)
+  const currentCategory = section?.category.key
+  const statusRef = useRef<HTMLSpanElement>(null)
+  const barRef = useRef<HTMLSpanElement>(null)
+
+  // 現在地が変わるたびに下からせり上げる
+  useEffect(() => {
+    gsap.fromTo(statusRef.current, { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: 'expo.out' })
+  }, [current])
+
+  // ページ全体の進捗バー
+  useEffect(() => {
+    const st = ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate: (self) => gsap.set(barRef.current, { scaleX: self.progress }),
+    })
+    return () => st.kill()
   }, [])
 
-  const handleNav = (id: string) => {
-    const target = document.getElementById(id)
-    if (!target) return
-    if (lenis) {
-      lenis.scrollTo(target, { offset: -80, duration: 2 })
-    } else {
-      target.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
+  useEffect(() => {
+    const show = () =>
+      gsap.to(headerRef.current, { opacity: 1, duration: 1, ease: 'power2.out' })
+    window.addEventListener('kia:ready', show, { once: true })
+    return () => window.removeEventListener('kia:ready', show)
+  }, [])
 
   return (
     <header
       ref={headerRef}
-      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 md:px-12 py-5"
+      className="label fixed top-0 inset-x-0 z-50 grid grid-cols-12 gap-4 px-4 md:px-8 pt-5 text-paper mix-blend-difference"
       style={{ opacity: 0 }}
     >
-      {/* Logo */}
-      <Link
-        href="/"
-        data-cursor
-        className="text-white text-base tracking-[0.35em] uppercase font-light hover:text-white/60 transition-colors duration-300 py-2"
-      >
-        KIA
-      </Link>
+      <button onClick={() => scrollTo(0)} className="roll-host col-span-4 md:col-span-2 text-left">
+        <Roll>KIA®</Roll>
+      </button>
 
-      {/* Nav */}
-      <nav className="flex items-center gap-1">
-        {NAV_ITEMS.map(({ label, id }) => (
-          <button
-            key={id}
-            onClick={() => handleNav(id)}
-            data-cursor
-            className="text-white/50 text-xs tracking-[0.3em] uppercase font-light hover:text-white transition-colors duration-300 px-4 py-3"
-          >
-            {label}
-          </button>
-        ))}
+      {/* 現在地：カテゴリ / セクション（ヒーロー・目次では社名） */}
+      <button onClick={openMenu} className="hidden md:block col-span-2 text-left overflow-hidden" aria-label="Open index">
+        <span ref={statusRef} className="block">
+          {section ? (
+            <>
+              ({section.category.key}) {section.category.en}
+              <br />
+              <span className="opacity-60">
+                {section.index} — {section.en}
+              </span>
+            </>
+          ) : (
+            <span className="opacity-60">
+              Kick In Answer
+              <br />
+              Shinagawa, Tokyo
+            </span>
+          )}
+        </span>
+      </button>
+
+      {/* Categories — 選ぶとそのカテゴリの先頭セクションへ */}
+      <nav className="hidden md:flex col-span-5 gap-x-6">
+        {CATEGORIES.map((c) => {
+          const isCurrent = currentCategory === c.key
+          return (
+            <button
+              key={c.key}
+              onClick={() => scrollTo(c.items[0].id)}
+              className={`roll-host flex items-start gap-1 transition-opacity duration-500 ${currentCategory && !isCurrent ? 'opacity-40' : ''}`}
+            >
+              <span className="opacity-60">({c.key})</span>
+              <Roll>{c.en}</Roll>
+            </button>
+          )
+        })}
       </nav>
+
+      <span className="col-span-4 md:col-span-2 tabular-nums text-center md:text-left">
+        {/* モバイルは時計の代わりに現在地 */}
+        <span className={section ? 'hidden md:inline' : ''}>TYO {time}</span>
+        {section && (
+          <span className="md:hidden">
+            {section.index} — {section.en}
+          </span>
+        )}
+      </span>
+
+      <button onClick={openMenu} className="roll-host col-span-4 md:col-span-1 text-right">
+        <Roll>Menu (+)</Roll>
+      </button>
+
+      <span className="absolute inset-x-0 top-0 h-[2px] bg-paper/20">
+        <span ref={barRef} className="absolute inset-0 bg-paper origin-left" style={{ transform: 'scaleX(0)' }} />
+      </span>
     </header>
   )
 }

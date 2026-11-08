@@ -1,22 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter_Tight, Instrument_Serif, Shippori_Mincho } from "next/font/google";
 import "./globals.css";
 import { LenisProvider } from "./components/LenisProvider";
-import { CustomCursor } from "./components/CustomCursor";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const shippori = Shippori_Mincho({
+  variable: "--font-shippori",
+  weight: ["400", "500"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
   title: "KIA株式会社",
-  description: "KIA Corporation — Movement that inspires",
+  description: "KIA Corporation — Kick In Answer",
 };
 
 export default function RootLayout({
@@ -27,13 +34,13 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${interTight.variable} ${instrumentSerif.variable} ${shippori.variable}`}
     >
-      <body className="bg-black">
+      <body className="bg-paper text-ink">
         <LenisProvider>
-          <CustomCursor />
           {children}
         </LenisProvider>
+        <div className="grain" aria-hidden />
       </body>
     </html>
   );
