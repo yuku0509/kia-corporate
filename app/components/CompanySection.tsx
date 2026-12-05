@@ -14,7 +14,7 @@ const COMPANY_INFO = [
 export function CompanySection() {
   return (
     <section id="company" className="px-4 md:px-8 py-24 md:py-28">
-      <SectionHead index="06" en="Company" ja="会社概要" />
+      <SectionHead index="04" en="Company" ja="会社概要" />
 
       <div className="grid grid-cols-12 gap-4">
         <div className="col-span-12 md:col-span-5 mb-16 md:mb-0">

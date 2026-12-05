@@ -30,7 +30,7 @@ const MEMBERS = [
 export function MembersSection() {
   return (
     <section id="members" className="px-4 md:px-8 py-24 md:py-28">
-      <SectionHead index="04" en="Members" ja="メンバー紹介" />
+      <SectionHead index="03" en="Members" ja="メンバー紹介" />
 
       <div className="grid grid-cols-12 gap-4 mb-24 md:mb-32">
         <Lines

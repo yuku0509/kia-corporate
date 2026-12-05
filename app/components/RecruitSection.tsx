@@ -34,7 +34,7 @@ export function RecruitSection() {
 
   return (
     <section id="recruit" className="bg-ink text-paper px-4 md:px-8 py-24 md:py-28">
-      <SectionHead index="05" en="Recruit" ja="採用情報" invert />
+      <SectionHead index="07" en="Recruit" ja="採用情報" invert />
 
       <Lines
         className="display text-[clamp(4rem,14vw,15rem)] mb-20 md:mb-28"

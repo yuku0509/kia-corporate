@@ -9,7 +9,7 @@ import { ALL_SECTIONS } from './sections'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// 画面中央にあるセクションの id（ヒーロー/目次では null）
+// 画面中央にあるセクションの id（ヒーローでは null）
 function useCurrentSection() {
   const [current, setCurrent] = useState<string | null>(null)
   useEffect(() => {
