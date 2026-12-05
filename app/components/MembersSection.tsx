@@ -48,7 +48,7 @@ export function MembersSection() {
         {MEMBERS.map((m, i) => (
           <article key={i} className={i === 1 ? 'md:mt-32' : i === 2 ? 'md:mt-16' : ''}>
             <Frame tone={i + 2} caption={m.link ? '(Photo)' : '(TBD)'} />
-            <div className="label flex justify-between mt-3 border-t border-ink/20 pt-3">
+            <div className="label flex justify-between mt-3 border-t border-paper/15 pt-3">
               <span>({String(i + 1).padStart(2, '0')})</span>
               <span className="opacity-60">({m.role})</span>
             </div>
@@ -56,7 +56,7 @@ export function MembersSection() {
             <p className="display italic text-3xl mt-1">{m.nameEn}</p>
             <p className="mincho text-[15px] leading-[2.1] opacity-70 mt-6 max-w-sm">{m.bio}</p>
             {m.link && (
-              <Link href={m.link} className="roll-host label inline-flex items-center gap-3 mt-6 border-b border-ink pb-1">
+              <Link href={m.link} className="roll-host label inline-flex items-center gap-3 mt-6 border-b border-paper pb-1">
                 <Roll>Profile</Roll>
                 <span>→</span>
               </Link>

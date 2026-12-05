@@ -23,16 +23,16 @@ export function CompanySection() {
             <p className="mincho text-base leading-[2.1] opacity-70 max-w-sm mb-10">
               「現状維持」の安定を捨て、29歳で起業。不動産・人材広告・キッチンカー・美容室など多岐にわたる事業を通じ、本気で熱狂できる「大人の青春」を創出しています。
             </p>
-            <Link href="/about-ceo" className="roll-host label inline-flex items-center gap-3 border-b border-ink pb-1">
+            <Link href="/about-ceo" className="roll-host label inline-flex items-center gap-3 border-b border-paper pb-1">
               <Roll>About CEO</Roll>
               <span>→</span>
             </Link>
           </FadeUp>
         </div>
 
-        <dl className="col-span-12 md:col-start-7 md:col-span-6 border-b border-ink/20">
+        <dl className="col-span-12 md:col-start-7 md:col-span-6 border-b border-paper/15">
           {COMPANY_INFO.map((item) => (
-            <FadeUp key={item.label} className="grid grid-cols-12 gap-4 py-5 border-t border-ink/20">
+            <FadeUp key={item.label} className="grid grid-cols-12 gap-4 py-5 border-t border-paper/15">
               <dt className="label col-span-4 md:col-span-3">
                 {item.label}:
                 <span className="block opacity-50 mincho normal-case tracking-normal mt-1">{item.ja}</span>

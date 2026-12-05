@@ -20,9 +20,9 @@ export function NewsSection() {
           <Lines className="display text-[clamp(3.5rem,8vw,8rem)]" lines={['Latest', <span key="i" className="italic">news</span>]} />
         </div>
 
-        <div className="col-span-12 md:col-start-7 md:col-span-6 border-b border-ink/20">
+        <div className="col-span-12 md:col-start-7 md:col-span-6 border-b border-paper/15">
           {NEWS.map((n) => (
-            <FadeUp key={n.date + n.title} className="group grid grid-cols-12 gap-4 items-baseline py-6 border-t border-ink/20">
+            <FadeUp key={n.date + n.title} className="group grid grid-cols-12 gap-4 items-baseline py-6 border-t border-paper/15">
               <time className="label col-span-4 md:col-span-3 tabular-nums" dateTime={n.date.replaceAll('.', '-')}>
                 {n.date}
                 <span className="block opacity-50 mt-1">({n.category})</span>

@@ -34,9 +34,18 @@ export function Marquee() {
 
   const row = (
     <div className="flex items-center shrink-0">
-      {ITEMS.map((t) => (
+      {ITEMS.map((t, i) => (
         <span key={t} className="flex items-center">
-          <span className={/[^\x00-\x7F]/.test(t) ? 'mincho text-[0.62em] tracking-[0.06em]' : 'display italic'}>
+          {/* 英字は水彩ペイントと中抜きを交互に、日本語は明朝 */}
+          <span
+            className={
+              /[^\x00-\x7F]/.test(t)
+                ? 'mincho text-[0.62em] tracking-[0.06em]'
+                : i % 2 === 0
+                  ? 'display italic'
+                  : 'display outline-text'
+            }
+          >
             {t}
           </span>
           <span className="mx-[0.5em] text-[0.4em]">✺</span>
@@ -48,7 +57,7 @@ export function Marquee() {
   return (
     <div
       aria-hidden
-      className="overflow-hidden border-y border-ink/20 py-6 whitespace-nowrap"
+      className="overflow-hidden border-y border-paper/15 py-6 whitespace-nowrap"
       style={{ fontSize: 'clamp(3rem, 9vw, 9rem)', lineHeight: 1 }}
     >
       <div ref={trackRef} className="flex w-max">

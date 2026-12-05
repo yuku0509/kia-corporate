@@ -5,7 +5,7 @@ import { Roll } from './ui'
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-paper px-4 md:px-8 pt-20 pb-6 overflow-hidden">
+    <footer className="bg-ink text-paper px-4 md:px-8 pt-20 pb-6 overflow-hidden border-t border-paper/15">
       <div className="label grid grid-cols-2 md:grid-cols-12 gap-4 mb-20">
         <p className="col-span-2 md:col-span-4 mincho normal-case tracking-normal text-base leading-[2] opacity-80 max-w-sm">
           株式会社KIAは、不動産・人材広告・キッチンカー・美容室の4事業で「答えは行動の先にある」を体現する会社です。

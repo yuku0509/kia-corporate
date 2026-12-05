@@ -3,13 +3,14 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { CATEGORIES, openMenu } from './sections'
+import { useLenis } from './LenisProvider'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const EASE = 'expo.out'
 
-// ─── Lines: each line slides up from behind a mask ───────────────────────────
+// ─── Lines: each line slides up from behind a mask, sharpening out of a blur ─
+// スクロール速度に合わせて見出し全体がわずかに傾く
 
 export function Lines({
   lines,
@@ -25,11 +26,21 @@ export function Lines({
   stagger?: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
+  const lenis = useLenis()
+
+  useEffect(() => {
+    if (!lenis) return
+    const skew = gsap.quickTo(ref.current, 'skewY', { duration: 0.6, ease: 'power3' })
+    const onScroll = ({ velocity }: { velocity: number }) => skew(gsap.utils.clamp(-4, 4, velocity * 0.12))
+    lenis.on('scroll', onScroll)
+    return () => lenis.off('scroll', onScroll)
+  }, [lenis])
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('[data-line]', {
         yPercent: 110,
+        filter: 'blur(12px)',
         duration: 1.4,
         ease: EASE,
         delay,
@@ -71,6 +82,7 @@ export function FadeUp({
       gsap.from(ref.current, {
         opacity: 0,
         y: 40,
+        filter: 'blur(8px)',
         duration: 1.4,
         ease: EASE,
         delay,
@@ -88,6 +100,7 @@ export function FadeUp({
 }
 
 // ─── Frame: monochrome image slot (clip reveal + inner parallax) ─────────────
+// ホバーで中身がゆっくり寄る
 // 写真が用意できたら `src` を渡すだけで差し替わる
 
 const TONES = [
@@ -142,10 +155,10 @@ export function Frame({
   }, [])
 
   return (
-    <div ref={ref} className={`relative overflow-hidden bg-ink ${ratio} ${className}`}>
+    <div ref={ref} className={`group/frame relative overflow-hidden bg-ink ring-1 ring-paper/10 ${ratio} ${className}`}>
       <div
         ref={innerRef}
-        className="absolute inset-0 bg-cover bg-center grayscale"
+        className="absolute inset-0 bg-cover bg-center grayscale transition-[filter] duration-700 group-hover/frame:brightness-125"
         style={{ backgroundImage: src ? `url(${src})` : TONES[tone % TONES.length] }}
         role={src ? 'img' : undefined}
         aria-label={src ? alt : undefined}
@@ -159,31 +172,40 @@ export function Frame({
   )
 }
 
-// ─── SectionHead: (index) — label — 日本語 ───────────────────────────────────
+// ─── SectionHead: index — 細線 — label — 日本語 ─────────────────────────────
+// 細線が左から伸び、文字が下からせり上がる
 
-export function SectionHead({
-  index,
-  en,
-  ja,
-  invert = false,
-}: {
-  index: string
-  en: string
-  ja: string
-  invert?: boolean
-}) {
-  const rule = invert ? 'border-paper/25' : 'border-ink/20'
-  const category = CATEGORIES.find((c) => c.items.some((i) => i.index === index))
+export function SectionHead({ index, en, ja }: { index: string; en: string; ja: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 90%' } })
+      tl.from('[data-sh-rule]', { scaleX: 0, duration: 1.4, ease: 'expo.inOut' }).from(
+        '[data-sh-item]',
+        { yPercent: 110, duration: 1, ease: EASE, stagger: 0.08 },
+        0.3
+      )
+    }, ref)
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <div className={`label grid grid-cols-12 gap-4 border-t ${rule} pt-3 mb-16 md:mb-24`}>
-      <span className="col-span-2">({index})</span>
-      <span className="col-span-5 md:col-span-4">{en}</span>
-      <span className="col-span-5 md:col-span-4 text-right md:text-left opacity-60">{ja}</span>
-      {category && (
-        <button onClick={openMenu} className="roll-host hidden md:block col-span-2 text-right">
-          <Roll>{`(${category.key}) ${category.en}`}</Roll>
-        </button>
-      )}
+    <div ref={ref} className="label flex items-center gap-4 md:gap-6 mb-16 md:mb-24">
+      <span className="overflow-hidden">
+        <span data-sh-item className="block tabular-nums">{index}</span>
+      </span>
+      <span
+        data-sh-rule
+        aria-hidden
+        className="h-px flex-1 origin-left bg-gradient-to-r from-paper/60 via-paper/20 to-transparent"
+      />
+      <span className="overflow-hidden">
+        <span data-sh-item className="block">{en}</span>
+      </span>
+      <span className="overflow-hidden">
+        <span data-sh-item className="block mincho normal-case tracking-normal opacity-60">{ja}</span>
+      </span>
     </div>
   )
 }

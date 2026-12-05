@@ -17,8 +17,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   font-family: var(--font-inter-tight), var(--font-shippori), sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -30,8 +30,8 @@ button:not(:disabled),
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 /* ─── Type utilities ─────────────────────────────────────────────────────── */
@@ -44,11 +44,19 @@ button:not(:disabled),
   text-transform: uppercase;
 }
 
+/* 見出し：TOP のロゴと同じ極太の英字 */
 .display {
-  font-family: var(--font-instrument-serif), serif;
-  font-weight: 400;
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 900;
   line-height: 0.86;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+/* 中抜きの英字（マーキーなどの装飾） */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(235, 233, 228, 0.45);
 }
 
 .mincho {
@@ -65,8 +73,12 @@ button:not(:disabled),
   text-transform: uppercase;
 }
 
-/* 文字の中だけに水彩のにじみ＋白抜けの斑点を描く。文字ごとに background-position をずらして柄を変える */
-.paint {
+/* 文字の中だけに水彩のにじみ＋白抜けの斑点を描く。文字ごとに background-position をずらして柄を変える
+ * 見出しのアクセント語（.display 内の .italic）も同じペイントで塗る */
+.paint,
+.display .italic,
+.display.italic {
+  font-style: normal;
   color: transparent;
   -webkit-background-clip: text;
   background-clip: text;
@@ -83,6 +95,13 @@ button:not(:disabled),
     radial-gradient(26% 24% at 4% 50%, #ff3b3b 0%, #ff3b3b 26%, #ff3b3b00 70%),
     radial-gradient(26% 26% at 96% 8%, #ff9d2e 0%, #ff9d2e 26%, #ff9d2e00 70%);
   background-size: 300px 300px, 700px 700px, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%;
+}
+
+/* 見出しのアクセント語は横長なので柄を詰めて、1語の中に色が混ざって見えるように */
+.display .italic,
+.display.italic {
+  background-size: 300px 300px, 700px 700px, 130% 170%, 130% 170%, 130% 170%, 130% 170%, 130% 170%, 130% 170%, 130% 170%, 130% 170%;
+  background-position: 50% 50%;
 }
 
 /* ─── Film grain ─────────────────────────────────────────────────────────── */

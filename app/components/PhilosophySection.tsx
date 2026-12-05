@@ -55,7 +55,7 @@ export function PhilosophySection() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-x-4 mt-20 md:mt-28">
         {PILLARS.map((p, i) => (
-          <FadeUp key={p.index} delay={i * 0.1} className="border-t border-ink/20 pt-4 pb-12">
+          <FadeUp key={p.index} delay={i * 0.1} className="border-t border-paper/15 pt-4 pb-12">
             <div className="label flex justify-between mb-10">
               <span>({p.index})</span>
               <span className="opacity-60">{p.en}</span>

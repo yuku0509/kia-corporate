@@ -108,7 +108,7 @@ export function ServiceSection() {
                 caption={`(Fig. ${s.index})`}
                 className="transition-[filter] duration-700 group-hover:brightness-125"
               />
-              <div className="grid grid-cols-[auto_1fr] gap-x-4 mt-3 border-t border-ink/20 pt-3">
+              <div className="grid grid-cols-[auto_1fr] gap-x-4 mt-3 border-t border-paper/15 pt-3">
                 <span className="label">({s.index})</span>
                 <div>
                   <h3 className="display text-[clamp(2.5rem,3.6vw,3.75rem)] transition-transform duration-700 group-hover:translate-x-2">
@@ -123,8 +123,8 @@ export function ServiceSection() {
         </div>
 
         {/* Progress */}
-        <div className="hidden md:block mx-8 mt-8 h-px bg-ink/15 relative shrink-0">
-          <span ref={progressRef} className="absolute inset-0 bg-ink origin-left" style={{ transform: 'scaleX(0)' }} />
+        <div className="hidden md:block mx-8 mt-8 h-px bg-paper/15 relative shrink-0">
+          <span ref={progressRef} className="absolute inset-0 bg-paper origin-left" style={{ transform: 'scaleX(0)' }} />
         </div>
       </div>
     </section>

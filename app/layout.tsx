@@ -36,7 +36,7 @@ export default function RootLayout({
       lang="ja"
       className={`${interTight.variable} ${instrumentSerif.variable} ${shippori.variable}`}
     >
-      <body className="bg-paper text-ink">
+      <body className="bg-ink text-paper">
         <LenisProvider>
           {children}
         </LenisProvider>
