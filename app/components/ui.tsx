@@ -104,7 +104,7 @@ export function FadeUp({
 // 写真が用意できたら `src` を渡すだけで差し替わる。写真はカラーのまま表示し、
 // 写真の下にグラデーションを敷いておくので、ファイルがまだ無くても枠は崩れない
 
-const TONES = [
+export const TONES = [
   'radial-gradient(120% 90% at 28% 18%, #9b9a95 0%, #4a4946 38%, #161615 78%)',
   'radial-gradient(100% 80% at 70% 30%, #c9c7c1 0%, #6d6c68 40%, #1b1b1a 85%)',
   'linear-gradient(160deg, #2a2a28 0%, #7c7b77 45%, #1a1a19 100%)',
