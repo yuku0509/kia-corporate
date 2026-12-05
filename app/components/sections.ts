@@ -12,8 +12,7 @@ export const CATEGORIES: Category[] = [
     items: [
       { id: 'philosophy', index: '01', en: 'Philosophy', ja: '企業理念' },
       { id: 'message', index: '02', en: 'Message', ja: '代表メッセージ' },
-      { id: 'members', index: '03', en: 'Members', ja: 'メンバー紹介' },
-      { id: 'company', index: '04', en: 'Company', ja: '会社概要' },
+      { id: 'company', index: '03', en: 'Company', ja: '会社概要' },
     ],
   },
   {
@@ -22,7 +21,7 @@ export const CATEGORIES: Category[] = [
     ja: '事業内容',
     tone: 1,
     items: [
-      { id: 'service', index: '05', en: 'Service', ja: '事業内容' },
+      { id: 'service', index: '04', en: 'Service', ja: '事業内容' },
     ],
   },
   {
@@ -31,7 +30,7 @@ export const CATEGORIES: Category[] = [
     ja: '最新情報',
     tone: 2,
     items: [
-      { id: 'news', index: '06', en: 'News', ja: '最新情報' },
+      { id: 'news', index: '05', en: 'News', ja: '最新情報' },
     ],
   },
   {
@@ -40,7 +39,7 @@ export const CATEGORIES: Category[] = [
     ja: 'お問い合わせ',
     tone: 3,
     items: [
-      { id: 'contact', index: '07', en: 'Contact', ja: 'お問い合わせ' },
+      { id: 'contact', index: '06', en: 'Contact', ja: 'お問い合わせ' },
     ],
   },
 ]

@@ -63,6 +63,11 @@ button:not(:disabled),
   font-family: var(--font-shippori), serif;
 }
 
+/* 手書きのサイン（毛筆体） */
+.signature {
+  font-family: var(--font-yuji-syuku), var(--font-shippori), serif;
+}
+
 /* ─── Poster type（ヒーローの極太英字。水彩ペイントで塗る） ───────────────── */
 
 .poster {

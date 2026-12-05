@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter_Tight, Instrument_Serif, Shippori_Mincho } from "next/font/google";
+import { Inter_Tight, Instrument_Serif, Shippori_Mincho, Yuji_Syuku } from "next/font/google";
 import "./globals.css";
 import { LenisProvider } from "./components/LenisProvider";
 
@@ -21,6 +21,13 @@ const shippori = Shippori_Mincho({
   preload: false,
 });
 
+// 代表の手書き風サイン用の毛筆体
+const yujiSyuku = Yuji_Syuku({
+  variable: "--font-yuji-syuku",
+  weight: "400",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "KIA株式会社",
   description: "KIA Corporation — Kick In Answer",
@@ -34,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className={`${interTight.variable} ${instrumentSerif.variable} ${shippori.variable}`}
+      className={`${interTight.variable} ${instrumentSerif.variable} ${shippori.variable} ${yujiSyuku.variable}`}
     >
       <body className="bg-ink text-paper">
         <LenisProvider>

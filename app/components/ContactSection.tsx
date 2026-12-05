@@ -13,7 +13,7 @@ const input =
 export function ContactSection() {
   return (
     <section id="contact" className="px-4 md:px-8 py-24 md:py-28">
-      <SectionHead index="07" en="Contact" ja="お問い合わせ" />
+      <SectionHead index="06" en="Contact" ja="お問い合わせ" />
 
       <Lines
         className="display text-[clamp(3.5rem,12vw,13rem)] mb-20 md:mb-32"

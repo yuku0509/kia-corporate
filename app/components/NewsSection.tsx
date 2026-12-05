@@ -12,7 +12,7 @@ const NEWS = [
 export function NewsSection() {
   return (
     <section id="news" className="px-4 md:px-8 py-24 md:py-28">
-      <SectionHead index="06" en="News" ja="最新情報" />
+      <SectionHead index="05" en="News" ja="最新情報" />
 
       <div className="grid grid-cols-12 gap-4">
         <div className="col-span-12 md:col-span-5 mb-16 md:mb-0">

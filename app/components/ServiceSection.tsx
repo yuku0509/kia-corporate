@@ -82,7 +82,7 @@ export function ServiceSection() {
       {/* 見出しも pin の画面内に入れて、pin の前後に空白が出ないようにする */}
       <div ref={pinRef} className="md:h-[100svh] flex flex-col pt-24 md:pt-20 md:pb-6 overflow-hidden">
         <div className="px-4 md:px-8">
-          <SectionHead index="05" en="Service" ja="事業内容" />
+          <SectionHead index="04" en="Service" ja="事業内容" />
         </div>
 
         <div ref={trackRef} className="flex flex-col md:flex-row md:flex-1 md:min-h-0 md:items-end gap-16 md:gap-[4vw] px-4 md:px-8">

@@ -1,6 +1,11 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { FadeUp, Frame, Lines, SectionHead } from './ui'
+
+gsap.registerPlugin(ScrollTrigger)
 
 // 見出しの「Kick In Answer ── 答えをきっかけに、未来を動かす。」以外の本文
 const MESSAGE_PARAGRAPHS = [
@@ -19,10 +24,6 @@ export function CeoMessageSection() {
         {/* Portrait */}
         <div className="col-span-12 md:col-span-4 md:sticky md:top-24 self-start mb-16 md:mb-0">
           <Frame src="/images/ceo/portrait.jpg" alt="代表取締役 谷口純也" tone={1} className="w-full max-w-sm" />
-          <div className="label grid grid-cols-2 gap-4 mt-3">
-            <span>Junya Taniguchi</span>
-            <span className="opacity-60">(Representative Director)</span>
-          </div>
         </div>
 
         {/* Text */}
@@ -44,11 +45,50 @@ export function CeoMessageSection() {
             ))}
           </div>
 
-          <FadeUp className="mt-16 max-w-xl">
-            <p className="label text-right opacity-60">代表取締役 谷口純也</p>
-          </FadeUp>
+          <Signature />
         </div>
       </div>
     </section>
+  )
+}
+
+// 手書きのサイン：スクロールで、筆で書いていくように左から現れる
+function Signature() {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 85%' } })
+      tl.from('[data-sig-title]', { opacity: 0, y: 10, duration: 0.8, ease: 'power2.out' })
+        .fromTo(
+          '[data-sig-name]',
+          { clipPath: 'inset(-20% 100% -20% 0%)' },
+          { clipPath: 'inset(-20% 0% -20% 0%)', duration: 1.8, ease: 'power2.inOut' },
+          0.2
+        )
+        .from('[data-sig-stroke]', { scaleX: 0, duration: 1, ease: 'expo.out' }, 1.4)
+    }, ref)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <div ref={ref} className="mt-20 max-w-xl flex flex-col items-end" aria-label="代表取締役 谷口純也">
+      <span data-sig-title className="mincho text-sm tracking-[0.2em] opacity-60 mb-2" aria-hidden>
+        代表取締役
+      </span>
+      <span
+        data-sig-name
+        aria-hidden
+        className="signature block text-[clamp(2.75rem,5vw,4.25rem)] leading-none -rotate-6 pr-[0.1em]"
+      >
+        谷口純也
+      </span>
+      {/* 筆の払いのような細い線 */}
+      <span
+        data-sig-stroke
+        aria-hidden
+        className="block h-px w-40 mt-5 -rotate-6 origin-left bg-gradient-to-r from-transparent via-paper/70 to-paper/0"
+      />
+    </div>
   )
 }
