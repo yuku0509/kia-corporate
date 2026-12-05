@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { FadeUp, Frame, Lines, SectionHead } from './ui'
@@ -52,11 +52,25 @@ export function CeoMessageSection() {
   )
 }
 
-// 手書きのサイン：スクロールで、筆で書いていくように左から現れる
+// 代表のサイン画像（黒地に白の筆文字）。黒い部分は screen 合成で背景に溶かす
+const SIGNATURE_SRC = '/images/ceo/signature.png'
+
+// 手書きのサイン：スクロールで、筆で書いていくように左から現れる。
+// 画像が無いあいだは毛筆体の文字で代わりに表示する
 function Signature() {
   const ref = useRef<HTMLDivElement>(null)
+  const [mode, setMode] = useState<'loading' | 'image' | 'text'>('loading')
+
+  // 画像があるかを先に確かめる
+  useEffect(() => {
+    const img = new Image()
+    img.onload = () => setMode('image')
+    img.onerror = () => setMode('text')
+    img.src = SIGNATURE_SRC
+  }, [])
 
   useEffect(() => {
+    if (mode === 'loading') return
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 85%' } })
       tl.from('[data-sig-title]', { opacity: 0, y: 10, duration: 0.8, ease: 'power2.out' })
@@ -69,26 +83,34 @@ function Signature() {
         .from('[data-sig-stroke]', { scaleX: 0, duration: 1, ease: 'expo.out' }, 1.4)
     }, ref)
     return () => ctx.revert()
-  }, [])
+  }, [mode])
 
   return (
-    <div ref={ref} className="mt-20 max-w-xl flex flex-col items-end" aria-label="代表取締役 谷口純也">
-      <span data-sig-title className="mincho text-sm tracking-[0.2em] opacity-60 mb-2" aria-hidden>
-        代表取締役
-      </span>
-      <span
-        data-sig-name
-        aria-hidden
-        className="signature block text-[clamp(2.75rem,5vw,4.25rem)] leading-none -rotate-6 pr-[0.1em]"
-      >
-        谷口純也
-      </span>
-      {/* 筆の払いのような細い線 */}
-      <span
-        data-sig-stroke
-        aria-hidden
-        className="block h-px w-40 mt-5 -rotate-6 origin-left bg-gradient-to-r from-transparent via-paper/70 to-paper/0"
-      />
+    <div ref={ref} className="mt-20 max-w-xl min-h-24 flex flex-col items-end" aria-label="代表取締役 谷口純也">
+      {mode === 'image' && (
+        // eslint-disable-next-line @next/next/no-img-element -- 縦横比の決まっていないサイン画像をそのままの比率で出す
+        <img data-sig-name src={SIGNATURE_SRC} alt="" aria-hidden className="block w-[min(100%,460px)] h-auto mix-blend-screen" />
+      )}
+      {mode === 'text' && (
+        <>
+          <span data-sig-title className="mincho text-sm tracking-[0.2em] opacity-60 mb-2" aria-hidden>
+            代表取締役
+          </span>
+          <span
+            data-sig-name
+            aria-hidden
+            className="signature block text-[clamp(2.75rem,5vw,4.25rem)] leading-none -rotate-6 pr-[0.1em]"
+          >
+            谷口純也
+          </span>
+          {/* 筆の払いのような細い線 */}
+          <span
+            data-sig-stroke
+            aria-hidden
+            className="block h-px w-40 mt-5 -rotate-6 origin-left bg-gradient-to-r from-transparent via-paper/70 to-paper/0"
+          />
+        </>
+      )}
     </div>
   )
 }

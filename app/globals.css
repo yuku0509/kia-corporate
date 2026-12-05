@@ -53,11 +53,6 @@ button:not(:disabled),
   text-transform: uppercase;
 }
 
-/* 中抜きの英字（マーキーなどの装飾） */
-.outline-text {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(235, 233, 228, 0.45);
-}
 
 .mincho {
   font-family: var(--font-shippori), serif;

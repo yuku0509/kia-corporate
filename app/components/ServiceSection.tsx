@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { FadeUp, SectionHead, TONES } from './ui'
+import { FadeUp, Roll, SectionHead, TONES } from './ui'
 
 const SERVICES = [
   {
@@ -32,6 +32,8 @@ const SERVICES = [
     photo: '/images/service/hair-salon.jpg',
     ja: '美容室',
     desc: '非日常的空間、最新のヘアースタイル、オーガニック、リラクゼーション、サービスなどにこだわり、美と健康をコンセプトにトータルビューティサロンの展開を行って参ります',
+    // サロンのサイト（予約フォーム）
+    reserve: 'https://gotanda-salon.jp/',
   },
 ] as const
 
@@ -159,7 +161,7 @@ export function ServiceSection() {
           {/* Text */}
           <div ref={textRef} key={active} className="col-span-12 md:col-span-5 flex flex-col md:min-h-[min(68vh,720px)]" aria-live="polite">
             <span className="block overflow-hidden">
-              <span data-slide-line className="block display outline-text text-[clamp(5rem,11vw,10rem)] leading-[0.8]">
+              <span data-slide-line className="block display text-paper/15 text-[clamp(5rem,11vw,10rem)] leading-[0.8]">
                 {s.index}
               </span>
             </span>
@@ -179,6 +181,20 @@ export function ServiceSection() {
                   {s.desc}
                 </span>
               </span>
+              {'reserve' in s && (
+                <span className="block overflow-hidden mt-8 pb-1">
+                  <a
+                    data-slide-line
+                    href={s.reserve}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="roll-host inline-flex items-center gap-4 rounded-full bg-paper text-ink px-7 py-3.5 label hover:scale-[1.03] transition-transform duration-500"
+                  >
+                    <Roll>Reserve — ご予約はこちら</Roll>
+                    <span aria-hidden>↗</span>
+                  </a>
+                </span>
+              )}
             </div>
           </div>
         </div>
