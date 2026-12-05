@@ -55,6 +55,47 @@ button:not(:disabled),
   font-family: var(--font-shippori), serif;
 }
 
+/* ─── Poster type（ヒーローの極太英字。水彩ペイントで塗る） ───────────────── */
+
+.poster {
+  font-family: var(--font-inter-tight), sans-serif;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+/* 文字の中だけに水彩のにじみ＋白抜けの斑点を描く。文字ごとに background-position をずらして柄を変える */
+.paint {
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-color: #fff;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  9 0 0 0 -6'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='5' seed='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  4.2 0 0 0 -2.5'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>"),
+    radial-gradient(34% 30% at 14% 18%, #ff2d87 0%, #ff2d87 30%, #ff2d8700 72%),
+    radial-gradient(36% 30% at 62% 12%, #1f5bff 0%, #1f5bff 32%, #1f5bff00 74%),
+    radial-gradient(32% 34% at 40% 48%, #19c8ff 0%, #19c8ff 28%, #19c8ff00 72%),
+    radial-gradient(34% 30% at 88% 52%, #ff6a1a 0%, #ff6a1a 30%, #ff6a1a00 72%),
+    radial-gradient(30% 28% at 20% 84%, #ffd23f 0%, #ffd23f 28%, #ffd23f00 72%),
+    radial-gradient(34% 30% at 64% 88%, #7b2cff 0%, #7b2cff 30%, #7b2cff00 72%),
+    radial-gradient(26% 24% at 4% 50%, #ff3b3b 0%, #ff3b3b 26%, #ff3b3b00 70%),
+    radial-gradient(26% 26% at 96% 8%, #ff9d2e 0%, #ff9d2e 26%, #ff9d2e00 70%);
+  background-size: 300px 300px, 700px 700px, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%;
+}
+
+/* 見出し下のグラデーションライン */
+.rainbow-rule {
+  background: linear-gradient(90deg, #ff2d87, #ff6a1a 22%, #ffd23f 40%, #19c8ff 62%, #1f5bff 80%, #7b2cff);
+}
+
+/* 細い点線グリッド（ポスターの装飾） */
+.dot-grid {
+  background-image: radial-gradient(currentColor 1px, transparent 1.4px);
+  background-size: 14px 14px;
+}
+
 /* ─── Film grain ─────────────────────────────────────────────────────────── */
 
 .grain {

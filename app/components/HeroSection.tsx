@@ -7,62 +7,119 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const HERO_IMAGE = 'radial-gradient(70% 60% at 42% 30%, #c4c2bc 0%, #5e5d59 38%, #121211 80%)'
+const PAINT = ['#ff2d87', '#1f5bff', '#19c8ff', '#ff6a1a', '#ffd23f', '#7b2cff', '#ff3b3b', '#ffffff']
 
-// 1文字ずつマスクの下からせり上がる
-function Chars({ text, className = '' }: { text: string; className?: string }) {
+// 1文字ずつマスクの下からせり上がる。各文字は水彩ペイントで塗り、柄の位置を文字ごとにずらす
+function Chars({ text, seed = 0, className = '' }: { text: string; seed?: number; className?: string }) {
   return (
-    <span className={`inline-block overflow-hidden pr-[0.06em] -mr-[0.06em] ${className}`} aria-label={text}>
-      {[...text].map((ch, i) => (
-        <span key={i} data-char aria-hidden className="inline-block will-change-transform">
-          {ch}
-        </span>
+    <span className={`inline-block overflow-hidden pr-[0.04em] -mr-[0.04em] pb-[0.04em] ${className}`} aria-label={text}>
+      {[...text].map((ch, i) => {
+        const n = seed + i
+        return (
+          <span
+            key={i}
+            data-char
+            aria-hidden
+            className="paint inline-block will-change-transform"
+            style={{ backgroundPosition: `${(n * 37) % 100}% ${(n * 61) % 100}%` }}
+          >
+            {ch === ' ' ? ' ' : ch}
+          </span>
+        )
+      })}
+    </span>
+  )
+}
+
+// 決まった乱数で飛沫の位置を作る（SSR と一致させるため seed 固定）
+function makeDots(seed: number, count: number) {
+  let x = seed * 9301 + 49297
+  const rand = () => {
+    x = (x * 9301 + 49297) % 233280
+    return x / 233280
+  }
+  const dots = Array.from({ length: count }, () => {
+    const edge = rand()
+    // 文字の外周に寄せて散らす
+    const left = edge < 0.5 ? rand() * 100 : rand() < 0.5 ? -6 + rand() * 10 : 96 + rand() * 10
+    const top = edge < 0.5 ? (rand() < 0.5 ? -10 + rand() * 14 : 92 + rand() * 16) : rand() * 100
+    const big = rand() < 0.12
+    const size = big ? 0.9 + rand() * 1.4 : 0.15 + rand() * 0.55
+    return { left, top, size, color: PAINT[Math.floor(rand() * PAINT.length)], blur: big && rand() < 0.5 }
+  })
+  return dots
+}
+
+// 文字のまわりに絵の具の飛沫を散らす
+function Splatter({ seed, count = 46 }: { seed: number; count?: number }) {
+  const dots = makeDots(seed, count)
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-0">
+      {dots.map((d, i) => (
+        <span
+          key={i}
+          data-splat
+          className="absolute rounded-full"
+          style={{
+            left: `${d.left}%`,
+            top: `${d.top}%`,
+            width: `${d.size}vw`,
+            height: `${d.size}vw`,
+            background: d.color,
+            filter: d.blur ? 'blur(2px)' : undefined,
+            opacity: 0.9,
+          }}
+        />
       ))}
     </span>
   )
 }
 
+// 漢字は大きく、かな・句読点は一回り小さく（ポスターの組版）
+function Mixed({ text }: { text: string }) {
+  return (
+    <>
+      {[...text].map((ch, i) =>
+        /[぀-ゟ、。]/.test(ch) ? (
+          <span key={i} className="text-[0.78em]">
+            {ch}
+          </span>
+        ) : (
+          <span key={i}>{ch}</span>
+        )
+      )}
+    </>
+  )
+}
+
+const tiny = 'text-[9px] md:text-[10px] tracking-[0.32em] uppercase leading-[2.1]'
+
 /*
- * Hero
- * - 読み込み後：文字が1字ずつ立ち上がり、中央の写真枠が開く
- * - マウス：写真の中身と文字がわずかに逆方向へ動く
- * - スクロール（pin）：写真枠が全画面まで広がり、文字は左右へ割れて飛ぶ。
- *   文字は mix-blend-difference なので、写真に重なった部分だけ白く反転する
- * - 全画面になったところでステートメントが出る
+ * Hero（ポスター風）
+ * - 黒地に、水彩ペイントで塗った極太の英字と、中央の明朝ステートメント
+ * - 細い線のワイヤーフレームや小さなラベルを散らした装飾
+ * - 読み込み後：文字が1字ずつ立ち上がり、飛沫が弾ける
+ * - スクロール（pin）：写真枠が中心から全画面まで広がり、文字は左右へ割れて飛ぶ
  */
 export function HeroSection() {
   const rootRef = useRef<HTMLElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
   const imgRef = useRef<HTMLDivElement>(null)
-  const kickRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const root = rootRef.current
     const frame = frameRef.current
-    const kick = kickRef.current
-    if (!root || !frame || !kick) return
+    if (!root || !frame) return
 
-    // 写真枠の「小さい状態」の矩形（section 基準）：デスクトップは Kick と In の間、モバイルは文字の上
-    const smallRect = () => {
-      const r = root.getBoundingClientRect()
-      const k = kick.getBoundingClientRect()
-      const mobile = window.innerWidth < 640
-      const w = mobile ? r.width * 0.46 : r.width * 0.16
-      const h = w * (4 / 3)
-      const bottom = mobile ? k.top - r.top - 24 : k.bottom - r.top - k.height * 0.1
-      const left = (r.width - w) / 2
-      return { t: bottom - h, r: r.width - left - w, b: r.height - bottom, l: left, W: r.width, H: r.height }
-    }
-    // 中心に潰れた状態（読み込み前）
+    // 中心に潰れた状態（スクロール前）
     const closedInset = () => {
-      const s = smallRect()
-      const cy = (s.t + (s.H - s.b)) / 2
-      const cx = (s.l + (s.W - s.r)) / 2
-      return `inset(${cy}px ${s.W - cx}px ${s.H - cy}px ${cx}px)`
+      const r = root.getBoundingClientRect()
+      return `inset(${r.height / 2}px ${r.width / 2}px ${r.height / 2}px ${r.width / 2}px)`
     }
 
-    let introDone = false
     const ctx = gsap.context(() => {
       gsap.set('[data-char]', { yPercent: 115, rotate: 8 })
+      gsap.set('[data-splat]', { scale: 0 })
       gsap.set(frame, { clipPath: closedInset() })
       gsap.set(imgRef.current, { scale: 1.6 })
       gsap.set('[data-hero-fade]', { opacity: 0, y: 12 })
@@ -104,7 +161,6 @@ export function HeroSection() {
 
       // 読み込み演出の終了状態をスクロール演出の起点として取り直す
       const onIntroDone = () => {
-        introDone = true
         scrollTl.invalidate()
         ScrollTrigger.refresh()
       }
@@ -113,7 +169,12 @@ export function HeroSection() {
         gsap
           .timeline({ onComplete: onIntroDone })
           .to('[data-char]', { yPercent: 0, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: 0.035 })
-          .to('[data-hero-fade]', { opacity: 1, y: 0, duration: 1, ease: 'power2.out', stagger: 0.06 }, 0.9)
+          .to(
+            '[data-splat]',
+            { scale: 1, duration: 0.9, ease: 'back.out(3)', stagger: { each: 0.006, from: 'random' } },
+            0.5
+          )
+          .to('[data-hero-fade]', { opacity: 1, y: 0, duration: 1, ease: 'power2.out', stagger: 0.06 }, 0.7)
       }
       window.addEventListener('kia:ready', play, { once: true })
     }, root)
@@ -132,14 +193,8 @@ export function HeroSection() {
     const fine = window.matchMedia('(pointer: fine)').matches
     if (fine) window.addEventListener('mousemove', onMove)
 
-    const onResize = () => {
-      if (!introDone) gsap.set(frame, { clipPath: closedInset() })
-    }
-    window.addEventListener('resize', onResize)
-
     return () => {
       window.removeEventListener('mousemove', onMove)
-      window.removeEventListener('resize', onResize)
       ctx.revert()
     }
   }, [])
@@ -147,8 +202,122 @@ export function HeroSection() {
   return (
     <section
       ref={rootRef}
-      className="relative h-[100svh] bg-paper flex flex-col justify-end px-4 md:px-8 pb-6 overflow-hidden select-none"
+      className="relative h-[100svh] bg-ink text-paper flex flex-col justify-end px-4 md:px-8 pb-6 overflow-hidden select-none"
     >
+      {/* ─── Decorations：細線のワイヤーフレーム・ラベル・円弧 ─── */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        {/* 大きな円弧 */}
+        <span data-hero-fade className="absolute -right-[18vw] top-[8%] w-[62vw] h-[62vw] rounded-full border border-paper/15" />
+        <span data-hero-fade className="absolute -left-[24vw] bottom-[-30%] w-[70vw] h-[70vw] rounded-full border border-paper/10" />
+
+        {/* 左上ラベル */}
+        <p data-hero-fade className={`absolute left-4 md:left-8 top-20 text-paper/60 ${tiny}`}>
+          Create
+          <br />
+          answers
+          <br />
+          by kicking in
+          <span className="block w-4 h-px bg-paper/50 mt-2" />
+        </p>
+
+        {/* 右上：ブラウザ風ワイヤーフレーム */}
+        <div
+          data-hero-fade
+          className="hidden md:flex absolute right-8 top-24 w-[24vw] max-w-[360px] aspect-[4/3] border border-paper/50 rounded-md flex-col"
+        >
+          <div className="flex gap-1.5 px-3 py-2 border-b border-paper/40">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="w-2 h-2 rounded-full border border-paper/60" />
+            ))}
+          </div>
+          <div className="flex-1 grid grid-cols-2 gap-4 p-4">
+            <div className={`text-paper/70 ${tiny} flex flex-col justify-between`}>
+              <span>
+                Ideas
+                <br />
+                to
+                <br />
+                kick in
+              </span>
+              <span className="block w-4 h-px bg-paper/50" />
+              <span className="text-paper/50">
+                Real estate
+                <br />
+                Recruit ads
+                <br />
+                Kitchen car
+                <br />
+                Hair salon
+              </span>
+            </div>
+            <div className="flex flex-col gap-2">
+              <svg viewBox="0 0 60 44" className="w-full border border-paper/50" fill="none" stroke="currentColor" strokeWidth="1">
+                <circle cx="44" cy="12" r="4" opacity="0.7" />
+                <path d="M2 40 L20 20 L32 32 L40 24 L58 40" opacity="0.7" />
+              </svg>
+              <span className="h-px bg-paper/40 mt-2" />
+              <span className="h-px bg-paper/40 w-3/4" />
+              <span className="mt-auto self-end w-2/3 h-5 rounded-full border border-paper/60 text-[10px] flex items-center justify-center">
+                →
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* 右中ラベル */}
+        <p data-hero-fade className={`hidden md:block absolute right-8 top-[52%] text-paper/60 ${tiny}`}>
+          Answer
+          <br />
+          bridges
+          <br />
+          people
+          <br />
+          and business
+          <span className="block w-4 h-px bg-paper/50 mt-2" />
+        </p>
+
+        {/* 左下：スマホ風ワイヤーフレーム */}
+        <div
+          data-hero-fade
+          className="hidden lg:flex absolute left-8 bottom-28 w-[11vw] max-w-[170px] aspect-[9/16] border border-paper/50 rounded-xl flex-col p-3 gap-3"
+        >
+          <div className="flex gap-1">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="w-1.5 h-1.5 rounded-full border border-paper/60" />
+            ))}
+          </div>
+          <p className={`text-paper/70 ${tiny} !text-[8px]`}>
+            Small
+            <br />
+            kicks
+            <br />
+            make a big
+            <br />
+            answer
+          </p>
+          <span className="w-3 h-px bg-paper/50" />
+          <div className="flex flex-col gap-2.5 text-paper/60">
+            {['circle', 'square', 'tri'].map((s) => (
+              <span key={s} className="flex items-center gap-2">
+                <svg viewBox="0 0 12 12" className="w-3 h-3 shrink-0" fill="none" stroke="currentColor">
+                  {s === 'circle' && <circle cx="6" cy="6" r="5" />}
+                  {s === 'square' && <rect x="1" y="1" width="10" height="10" />}
+                  {s === 'tri' && <path d="M6 1 L11 11 L1 11 Z" />}
+                </svg>
+                <span className="h-px flex-1 bg-paper/40" />
+              </span>
+            ))}
+          </div>
+          <span className="mt-auto h-5 rounded-full border border-paper/60 text-[10px] flex items-center justify-center">→</span>
+        </div>
+
+        {/* 十字・点線グリッド */}
+        <span data-hero-fade className="absolute left-[46%] top-16 text-paper/50 text-xl font-thin">+</span>
+        <span data-hero-fade className="hidden md:block absolute right-[30%] top-[44%] text-paper/50 text-xl font-thin">+</span>
+        <span data-hero-fade className="hidden md:block absolute right-8 top-[14%] w-24 h-8 dot-grid text-paper/30" />
+        <span data-hero-fade className="hidden md:block absolute left-8 bottom-12 w-28 h-6 dot-grid text-paper/30" />
+      </div>
+
       {/* Photo — full-bleed layer, shown through a clip-path window */}
       <div ref={frameRef} className="absolute inset-0 bg-ink overflow-hidden" style={{ clipPath: 'inset(50% 50% 50% 50%)' }}>
         <div ref={imgRef} className="absolute -inset-[4%]" style={{ background: HERO_IMAGE }} />
@@ -168,45 +337,52 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Display type — difference blend: 写真と重なる部分だけ白く反転 */}
+      {/* ─── Display type（水彩ペイントの極太英字）＋ 中央の明朝ステートメント ─── */}
       <h1
         data-hero-type
-        className="display relative text-paper mix-blend-difference pointer-events-none"
-        style={{ fontSize: 'clamp(5rem, 21vw, 24rem)' }}
+        className="poster relative pointer-events-none"
+        style={{ fontSize: 'clamp(4.5rem, 15.5vw, 18rem)' }}
         aria-label="Kick In Answer"
       >
-        <span className="flex items-end justify-between">
-          <span ref={kickRef} data-word="kick" className="block">
-            <Chars text="Kick" />
+        <span className="flex items-end gap-[0.18em]">
+          <span data-word="kick" className="relative block">
+            <Splatter seed={3} />
+            <Chars text="Kick" seed={0} className="relative" />
           </span>
-          <span data-word="in" className="block">
-            <Chars text="In" />
+          <span data-word="in" className="relative block">
+            <Splatter seed={11} count={22} />
+            <Chars text="In" seed={5} className="relative" />
           </span>
         </span>
-        <span data-word="answer" className="block text-right">
-          <Chars text="Answer" className="italic" />
+
+        {/* 明朝ステートメント */}
+        <span
+          data-hero-fade
+          className="mincho block normal-case tracking-[0.06em] text-paper text-center my-[0.12em] md:pl-[18%]"
+          style={{ fontSize: 'clamp(1.75rem, 4.4vw, 4.6rem)', lineHeight: 1.25, fontWeight: 500 }}
+        >
+          <span className="block">
+            <Mixed text="答えは、" />
+          </span>
+          <span className="block">
+            <Mixed text="蹴り込んだ先にある。" />
+          </span>
+          <span className="rainbow-rule block h-[2px] w-[min(70%,640px)] mx-auto mt-[0.35em]" />
+          <span className="label block mt-[0.7em] !text-[0.24em] !tracking-[0.3em] text-paper/80">
+            Real Estate ／ Recruitment Ads ／ Kitchen Car ／ Hair Salon
+          </span>
+        </span>
+
+        <span data-word="answer" className="relative block w-fit ml-auto">
+          <Splatter seed={27} count={60} />
+          <Chars text="Answer" seed={9} className="relative" />
         </span>
       </h1>
 
-      {/* Spinning badge */}
-      <div data-hero-fade className="hidden md:block absolute left-8 bottom-[24%] w-36 h-36 text-ink" aria-hidden>
-        <svg viewBox="0 0 100 100" className="w-full h-full animate-[spin_18s_linear_infinite]">
-          <defs>
-            <path id="hero-badge" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" />
-          </defs>
-          <text style={{ fontSize: 9.6, letterSpacing: '0.16em', fontFamily: 'var(--font-inter-tight)' }} fill="currentColor">
-            <textPath href="#hero-badge">KICK IN ANSWER ✺ SCROLL TO EXPLORE ✺</textPath>
-          </text>
-        </svg>
-        <span className="absolute inset-0 flex items-center justify-center display italic text-4xl">↓</span>
-      </div>
-
       {/* Meta row */}
-      <div className="label relative grid grid-cols-2 md:grid-cols-12 gap-4 mt-6 border-t border-ink/20 pt-3">
+      <div className="label relative grid grid-cols-2 md:grid-cols-12 gap-4 mt-6 border-t border-paper/20 pt-3">
         <span data-hero-fade className="md:col-span-2">(Est.) Tokyo, JP</span>
-        <span data-hero-fade className="md:col-span-4 mincho normal-case text-[15px] tracking-normal">
-          答えは、蹴り込んだ先にある。
-        </span>
+        <span data-hero-fade className="md:col-span-4 opacity-60">Kick In Answer ✺ Shinagawa</span>
         <span data-hero-fade className="hidden md:block md:col-span-4 opacity-60">
           Real Estate, Recruitment Ads,
           <br />
