@@ -85,11 +85,6 @@ button:not(:disabled),
   background-size: 300px 300px, 700px 700px, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%;
 }
 
-/* 見出し下のグラデーションライン */
-.rainbow-rule {
-  background: linear-gradient(90deg, #ff2d87, #ff6a1a 22%, #ffd23f 40%, #19c8ff 62%, #1f5bff 80%, #7b2cff);
-}
-
 /* 細い点線グリッド（ポスターの装飾） */
 .dot-grid {
   background-image: radial-gradient(currentColor 1px, transparent 1.4px);
