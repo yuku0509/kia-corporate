@@ -85,12 +85,6 @@ button:not(:disabled),
   background-size: 300px 300px, 700px 700px, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%, 260% 200%;
 }
 
-/* 細い点線グリッド（ポスターの装飾） */
-.dot-grid {
-  background-image: radial-gradient(currentColor 1px, transparent 1.4px);
-  background-size: 14px 14px;
-}
-
 /* ─── Film grain ─────────────────────────────────────────────────────────── */
 
 .grain {
