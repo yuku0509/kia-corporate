@@ -99,9 +99,10 @@ export function FadeUp({
   )
 }
 
-// ─── Frame: monochrome image slot (clip reveal + inner parallax) ─────────────
+// ─── Frame: image slot (clip reveal + inner parallax) ─────────────────────────
 // ホバーで中身がゆっくり寄る
-// 写真が用意できたら `src` を渡すだけで差し替わる
+// 写真が用意できたら `src` を渡すだけで差し替わる。写真はカラーのまま表示し、
+// 写真の下にグラデーションを敷いておくので、ファイルがまだ無くても枠は崩れない
 
 const TONES = [
   'radial-gradient(120% 90% at 28% 18%, #9b9a95 0%, #4a4946 38%, #161615 78%)',
@@ -158,8 +159,8 @@ export function Frame({
     <div ref={ref} className={`group/frame relative overflow-hidden bg-ink ring-1 ring-paper/10 ${ratio} ${className}`}>
       <div
         ref={innerRef}
-        className="absolute inset-0 bg-cover bg-center grayscale transition-[filter] duration-700 group-hover/frame:brightness-125"
-        style={{ backgroundImage: src ? `url(${src})` : TONES[tone % TONES.length] }}
+        className="absolute inset-0 bg-cover bg-center transition-[filter] duration-700 group-hover/frame:brightness-110"
+        style={{ backgroundImage: src ? `url(${src}), ${TONES[tone % TONES.length]}` : TONES[tone % TONES.length] }}
         role={src ? 'img' : undefined}
         aria-label={src ? alt : undefined}
       />

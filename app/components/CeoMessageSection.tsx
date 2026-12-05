@@ -2,10 +2,12 @@
 
 import { FadeUp, Frame, Lines, SectionHead } from './ui'
 
+// 見出しの「Kick In Answer ── 答えをきっかけに、未来を動かす。」以外の本文
 const MESSAGE_PARAGRAPHS = [
-  '大手企業での安定したキャリアを歩みながら、どこか心が空洞だった。会議室で数字を積み上げる日々の中で、ある夜ふと気づいた。——「俺は何のために働いているのか」と。',
-  '29歳。全てを手放し、KIAを立ち上げた。Kick In Answer——答えは、行動の先にしかない。小売、人材、地方創生。どのフィールドでも変わらぬ信念がある。「本気でやれば、人生は必ず面白くなる」',
-  'KIAが目指すのは、事業規模の拡大だけではない。ここに関わる全員が、時間と場所の自由を手に入れ、本気で熱狂できる「大人の青春」を送れる環境を創ることだ。',
+  '何かに新しく挑むとき、立ち止まる瞬間は誰にでもあります。私たちが大切にしているのは、ただ共感するだけでなく、現状を動かすための「確かな答え」を一緒に見つけ出すこと。',
+  'KIAは、この決意から生まれました。',
+  'ひとつの確かな答えが、あなたの眠っていた可能性を引き出し、新しい挑戦への歩みを力強く推進していく。',
+  'KIAはともに考え、ともに行動するパートナーであり続けます。',
 ] as const
 
 export function CeoMessageSection() {
@@ -16,7 +18,7 @@ export function CeoMessageSection() {
       <div className="grid grid-cols-12 gap-4">
         {/* Portrait */}
         <div className="col-span-12 md:col-span-4 md:sticky md:top-24 self-start mb-16 md:mb-0">
-          <Frame tone={1} caption="(Portrait)" className="w-full max-w-sm" />
+          <Frame src="/images/ceo/portrait.jpg" alt="代表取締役 谷口純也" tone={1} caption="(Portrait)" className="w-full max-w-sm" />
           <div className="label grid grid-cols-2 gap-4 mt-3">
             <span>Junya Taniguchi</span>
             <span className="opacity-60">(Representative Director)</span>
@@ -27,11 +29,11 @@ export function CeoMessageSection() {
         <div className="col-span-12 md:col-start-6 md:col-span-7">
           <Lines
             className="display text-[clamp(3rem,7.5vw,7.5rem)] mb-6"
-            lines={['Stop searching.', <span key="i" className="italic">Kick in.</span>]}
+            lines={['Kick In', <span key="i" className="italic">Answer.</span>]}
           />
           <Lines
             className="mincho text-[clamp(1.25rem,2.2vw,2rem)] tracking-[0.04em] mb-20"
-            lines={['答えを探すのをやめた。蹴り込むことにした。']}
+            lines={['答えをきっかけに、未来を動かす。']}
           />
 
           <div className="flex flex-col gap-8 max-w-xl">

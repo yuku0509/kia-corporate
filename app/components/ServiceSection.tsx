@@ -11,24 +11,28 @@ const SERVICES = [
   {
     index: '01',
     en: 'Real Estate',
+    photo: '/images/service/real-estate.jpg',
     ja: '不動産営業代行業',
     desc: '居住用・事業用の賃貸仲介',
   },
   {
     index: '02',
     en: 'Recruitment Ads',
+    photo: '/images/service/recruitment-ads.jpg',
     ja: '人材広告代理業',
     desc: '正社員・SES・フリーランス営業の方向け',
   },
   {
     index: '03',
     en: 'Kitchen Car',
+    photo: '/images/service/kitchen-car.jpg',
     ja: 'キッチンカー事業',
     desc: '全国の農家様から仕入れた食材を使用',
   },
   {
     index: '04',
     en: 'Hair Salon',
+    photo: '/images/service/hair-salon.jpg',
     ja: '美容室',
     desc: '非日常的空間、最新のヘアースタイル、オーガニック、リラクゼーション、サービスなどにこだわり、美と健康をコンセプトにトータルビューティサロンの展開を行って参ります',
   },
@@ -99,6 +103,8 @@ export function ServiceSection() {
             <article key={s.index} className="group md:w-[26vw] shrink-0">
               {/* デスクトップは画面の高さに合わせて写真の高さを決める（文字が画面外に出ないように） */}
               <Frame
+                src={s.photo}
+                alt={s.ja}
                 tone={i}
                 ratio={
                   i % 2 === 0

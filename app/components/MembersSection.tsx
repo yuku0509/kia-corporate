@@ -10,6 +10,7 @@ const MEMBERS = [
     role: '代表取締役 CEO',
     bio: '29歳で大手企業を退職し株式会社KIAを設立。小売・人材・地方創生の3領域で事業を展開。「本気でやれば、人生は必ず面白くなる」を信条に、日本中で熱狂できる大人を増やすべく奔走中。',
     link: '/about-ceo',
+    photo: '/images/members/member-01.jpg',
   },
   {
     name: '——',
@@ -17,6 +18,7 @@ const MEMBERS = [
     role: '事業統括責任者',
     bio: '小売・人材両事業の統括を担当。各プロジェクトの品質管理と顧客対応をリードし、KIAの事業成長を牽引する。',
     link: null,
+    photo: '/images/members/member-02.jpg',
   },
   {
     name: '——',
@@ -24,6 +26,7 @@ const MEMBERS = [
     role: '地方創生事業責任者',
     bio: '地方創生プロジェクトの最前線で活動。地域の生産者・行政・企業をつなぎ、持続可能な地域経済モデルの構築を推進する。',
     link: null,
+    photo: '/images/members/member-03.jpg',
   },
 ] as const
 
@@ -47,7 +50,7 @@ export function MembersSection() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-20">
         {MEMBERS.map((m, i) => (
           <article key={i} className={i === 1 ? 'md:mt-32' : i === 2 ? 'md:mt-16' : ''}>
-            <Frame tone={i + 2} caption={m.link ? '(Photo)' : '(TBD)'} />
+            <Frame src={m.photo} alt={m.name === '——' ? m.nameEn : m.name} tone={i + 2} caption={m.link ? '(Photo)' : '(TBD)'} />
             <div className="label flex justify-between mt-3 border-t border-paper/15 pt-3">
               <span>({String(i + 1).padStart(2, '0')})</span>
               <span className="opacity-60">({m.role})</span>
