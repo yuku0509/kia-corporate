@@ -58,11 +58,14 @@ export function Header({ current }: { current: string | null }) {
   return (
     <header
       ref={headerRef}
-      className="label fixed top-0 inset-x-0 z-50 grid grid-cols-12 gap-4 px-4 md:px-8 pt-5 text-paper mix-blend-difference"
+      className="label fixed top-0 inset-x-0 z-50 grid grid-cols-12 gap-4 px-4 md:px-8 pt-5 pb-4 text-ink bg-paper/75 backdrop-blur-md border-b border-ink/10"
       style={{ opacity: 0 }}
     >
       <button onClick={() => scrollTo(0)} className="roll-host col-span-4 md:col-span-2 text-left">
-        <Roll>KIA®</Roll>
+        <span className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-tangerine" />
+          <Roll>KIA®</Roll>
+        </span>
       </button>
 
       {/* 現在地：カテゴリ / セクション（ヒーロー・目次では社名） */}
@@ -94,7 +97,7 @@ export function Header({ current }: { current: string | null }) {
             <button
               key={c.key}
               onClick={() => scrollTo(c.items[0].id)}
-              className={`roll-host flex items-start gap-1 transition-opacity duration-500 ${currentCategory && !isCurrent ? 'opacity-40' : ''}`}
+              className={`roll-host flex items-start gap-1 transition-opacity duration-500 ${currentCategory && !isCurrent ? 'opacity-40' : ''} ${isCurrent ? 'text-cobalt' : ''}`}
             >
               <span className="opacity-60">({c.key})</span>
               <Roll>{c.en}</Roll>
@@ -114,11 +117,13 @@ export function Header({ current }: { current: string | null }) {
       </span>
 
       <button onClick={openMenu} className="roll-host col-span-4 md:col-span-1 text-right">
-        <Roll>Menu (+)</Roll>
+        <span className="inline-block rounded-full bg-cobalt text-white px-3 py-1 -my-1">
+          <Roll>Menu (+)</Roll>
+        </span>
       </button>
 
-      <span className="absolute inset-x-0 top-0 h-[2px] bg-paper/20">
-        <span ref={barRef} className="absolute inset-0 bg-paper origin-left" style={{ transform: 'scaleX(0)' }} />
+      <span className="absolute inset-x-0 top-0 h-[2px] bg-ink/5">
+        <span ref={barRef} className="absolute inset-0 bg-gradient-to-r from-cobalt to-tangerine origin-left" style={{ transform: 'scaleX(0)' }} />
       </span>
     </header>
   )

@@ -63,7 +63,7 @@ export function MenuOverlay({ current }: { current: string | null }) {
       role="dialog"
       aria-modal
       aria-hidden={!open}
-      className="fixed inset-0 z-[70] bg-ink text-paper flex flex-col px-4 md:px-8 pt-5 pb-6 overflow-y-auto"
+      className="fixed inset-0 z-[70] bg-cobalt text-white flex flex-col px-4 md:px-8 pt-5 pb-6 overflow-y-auto"
       style={{ visibility: 'hidden', clipPath: 'inset(0% 0% 100% 0%)' }}
     >
       <div data-menu-fade className="label flex justify-between">
@@ -75,13 +75,13 @@ export function MenuOverlay({ current }: { current: string | null }) {
 
       <nav className="grid grid-cols-1 md:grid-cols-4 gap-x-4 gap-y-12 mt-auto pt-16">
         {CATEGORIES.map((c) => (
-          <div key={c.key} className="border-t border-paper/25 pt-3">
+          <div key={c.key} className="border-t border-white/25 pt-3">
             <div className="label flex justify-between mb-6 md:mb-10">
               <span>({c.key})</span>
               <span className="mincho normal-case tracking-normal opacity-60">{c.ja}</span>
             </div>
             <span className="block overflow-hidden mb-6">
-              <span data-menu-line className="block display italic text-[clamp(3rem,6vw,6.5rem)]">
+              <span data-menu-line className="block display italic text-tangerine text-[clamp(3rem,6vw,6.5rem)]">
                 {c.en}
               </span>
             </span>
@@ -101,7 +101,7 @@ export function MenuOverlay({ current }: { current: string | null }) {
                       </span>
                       <span className="mincho text-sm opacity-50 ml-auto">{item.ja}</span>
                       <span
-                        className={`w-1.5 h-1.5 rounded-full bg-paper self-center transition-opacity ${isCurrent ? 'opacity-100' : 'opacity-0'}`}
+                        className={`w-1.5 h-1.5 rounded-full bg-tangerine self-center transition-opacity ${isCurrent ? 'opacity-100' : 'opacity-0'}`}
                       />
                     </button>
                   </li>

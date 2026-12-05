@@ -39,7 +39,7 @@ export function Marquee() {
           <span className={/[^\x00-\x7F]/.test(t) ? 'mincho text-[0.62em] tracking-[0.06em]' : 'display italic'}>
             {t}
           </span>
-          <span className="mx-[0.5em] text-[0.4em]">✺</span>
+          <span className="mx-[0.5em] text-[0.4em] text-tangerine">✺</span>
         </span>
       ))}
     </div>
@@ -48,7 +48,7 @@ export function Marquee() {
   return (
     <div
       aria-hidden
-      className="overflow-hidden border-y border-ink/20 py-6 whitespace-nowrap"
+      className="overflow-hidden bg-cobalt text-white py-6 whitespace-nowrap -rotate-[1.5deg] scale-[1.03] my-8"
       style={{ fontSize: 'clamp(3rem, 9vw, 9rem)', lineHeight: 1 }}
     >
       <div ref={trackRef} className="flex w-max">

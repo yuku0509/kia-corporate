@@ -87,8 +87,8 @@ export function ServiceSection() {
             <h2 className="display text-[clamp(3.5rem,9vw,10rem)]">
               Four
               <br />
-              <span className="italic">fields</span>
-              <sup className="label align-top ml-2">(04)</sup>
+              <span className="italic text-gradient pr-[0.08em]">fields</span>
+              <sup className="label align-top ml-2 text-tangerine">(04)</sup>
             </h2>
             <p className="mincho text-base leading-[2.1] opacity-70 mt-8 max-w-sm">
               不動産、人材、食、美容。KIAは暮らしと働き方に寄り添う4つの事業を展開しています。
@@ -106,12 +106,12 @@ export function ServiceSection() {
                     : 'aspect-[1/1] md:aspect-auto md:h-[calc(100svh_-_38rem)]'
                 }
                 caption={`(Fig. ${s.index})`}
-                className="transition-[filter] duration-700 group-hover:brightness-125"
+                className="transition-[filter] duration-700 group-hover:brightness-110"
               />
-              <div className="grid grid-cols-[auto_1fr] gap-x-4 mt-3 border-t border-ink/20 pt-3">
-                <span className="label">({s.index})</span>
+              <div className="grid grid-cols-[auto_1fr] gap-x-4 mt-3 border-t border-ink/15 pt-3">
+                <span className="label text-tangerine">({s.index})</span>
                 <div>
-                  <h3 className="display text-[clamp(2.5rem,3.6vw,3.75rem)] transition-transform duration-700 group-hover:translate-x-2">
+                  <h3 className="display text-[clamp(2.5rem,3.6vw,3.75rem)] transition-[transform,color] duration-700 group-hover:translate-x-2 group-hover:text-cobalt">
                     {s.en}
                   </h3>
                   <p className="mincho text-lg tracking-[0.06em] mt-2">{s.ja}</p>
@@ -123,8 +123,8 @@ export function ServiceSection() {
         </div>
 
         {/* Progress */}
-        <div className="hidden md:block mx-8 mt-8 h-px bg-ink/15 relative shrink-0">
-          <span ref={progressRef} className="absolute inset-0 bg-ink origin-left" style={{ transform: 'scaleX(0)' }} />
+        <div className="hidden md:block mx-8 mt-8 h-[3px] rounded-full bg-mist relative shrink-0 overflow-hidden">
+          <span ref={progressRef} className="absolute inset-0 bg-gradient-to-r from-cobalt to-tangerine origin-left" style={{ transform: 'scaleX(0)' }} />
         </div>
       </div>
     </section>

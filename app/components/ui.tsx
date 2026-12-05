@@ -87,14 +87,15 @@ export function FadeUp({
   )
 }
 
-// ─── Frame: monochrome image slot (clip reveal + inner parallax) ─────────────
+// ─── Frame: image slot (clip reveal + inner parallax) ─────────────
 // 写真が用意できたら `src` を渡すだけで差し替わる
 
+// 写真が入るまでの仮ビジュアル：青・白・オレンジのグラデーション
 const TONES = [
-  'radial-gradient(120% 90% at 28% 18%, #9b9a95 0%, #4a4946 38%, #161615 78%)',
-  'radial-gradient(100% 80% at 70% 30%, #c9c7c1 0%, #6d6c68 40%, #1b1b1a 85%)',
-  'linear-gradient(160deg, #2a2a28 0%, #7c7b77 45%, #1a1a19 100%)',
-  'radial-gradient(90% 70% at 50% 100%, #8f8e89 0%, #3a3937 50%, #0f0f0e 90%)',
+  'radial-gradient(70% 60% at 30% 25%, #ffb38a 0%, #ff6a2b 30%, transparent 62%), linear-gradient(160deg, #3c5bff 0%, #1d3cf0 55%, #0b1640 100%)',
+  'radial-gradient(80% 70% at 75% 20%, #ffffff 0%, #cfd9ff 35%, transparent 70%), linear-gradient(200deg, #e4eaff 0%, #6f86ff 55%, #1d3cf0 100%)',
+  'radial-gradient(60% 55% at 70% 75%, #1d3cf0 0%, transparent 65%), linear-gradient(150deg, #ffd9c4 0%, #ff8a55 45%, #ff6a2b 100%)',
+  'radial-gradient(90% 70% at 50% 100%, #ff6a2b 0%, #ff9b6b 25%, transparent 60%), linear-gradient(180deg, #0b1640 0%, #1d3cf0 70%, #5a76ff 100%)',
 ] as const
 
 export function Frame({
@@ -142,16 +143,16 @@ export function Frame({
   }, [])
 
   return (
-    <div ref={ref} className={`relative overflow-hidden bg-ink ${ratio} ${className}`}>
+    <div ref={ref} className={`relative overflow-hidden rounded-2xl bg-cobalt ${ratio} ${className}`}>
       <div
         ref={innerRef}
-        className="absolute inset-0 bg-cover bg-center grayscale"
+        className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: src ? `url(${src})` : TONES[tone % TONES.length] }}
         role={src ? 'img' : undefined}
         aria-label={src ? alt : undefined}
       />
       {caption && (
-        <span className="label absolute left-3 bottom-3 text-paper/70 mix-blend-difference">
+        <span className="label absolute left-3 bottom-3 text-white/85">
           {caption}
         </span>
       )}
@@ -172,11 +173,14 @@ export function SectionHead({
   ja: string
   invert?: boolean
 }) {
-  const rule = invert ? 'border-paper/25' : 'border-ink/20'
+  const rule = invert ? 'border-white/25' : 'border-ink/15'
   const category = CATEGORIES.find((c) => c.items.some((i) => i.index === index))
   return (
     <div className={`label grid grid-cols-12 gap-4 border-t ${rule} pt-3 mb-16 md:mb-24`}>
-      <span className="col-span-2">({index})</span>
+      <span className="col-span-2 flex items-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-tangerine" />
+        {index}
+      </span>
       <span className="col-span-5 md:col-span-4">{en}</span>
       <span className="col-span-5 md:col-span-4 text-right md:text-left opacity-60">{ja}</span>
       {category && (
