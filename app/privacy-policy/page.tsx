@@ -8,87 +8,175 @@ export const metadata: Metadata = {
   description: '株式会社KIAの個人情報の取り扱いについて',
 }
 
-const ESTABLISHED = '2026年12月5日'
+// 条文のかたまり：段落・小見出し・箇条書き・項目と値の表
+type Block =
+  | { p: string }
+  | { h: string }
+  | { ul: string[] }
+  | { dl: { term: string; value: string; href?: string }[] }
 
-// 各条項。本文は段落の配列、箇条書きは items に入れる
-const ARTICLES: { title: string; body?: string[]; items?: string[] }[] = [
+const ARTICLES: { title: string; blocks: Block[] }[] = [
   {
-    title: '個人情報の定義',
-    body: [
-      '本ポリシーにおいて「個人情報」とは、個人情報の保護に関する法律に定める個人情報を指し、生存する個人に関する情報であって、氏名、メールアドレス、電話番号その他の記述等により特定の個人を識別できるものをいいます。',
-    ],
-  },
-  {
-    title: '個人情報の取得',
-    body: [
-      '当社は、お問い合わせフォームへのご入力、メール・電話でのご連絡、各事業におけるお取引などを通じて、適法かつ公正な手段により個人情報を取得します。',
+    title: '収集する利用者登録情報及び収集方法',
+    blocks: [
+      {
+        p: '「利用者情報」とは、ユーザーの識別に係る情報、通信サービス上の行動履歴、その他ユーザーのスマートフォン及びPC等の端末においてユーザー又はユーザーの端末に関連して生成又は蓄積された情報であって、本ポリシーに基づき当社が収集するものを意味するものとします。 本サービスにおいて当社が収集する利用者情報は、その収集方法に応じて、以下のようなものとなります。',
+      },
+      { h: '(1) ユーザーからご提供いただく情報' },
+      { p: 'ユーザーから本サービスのためにご提供いただく情報は以下のとおりです。' },
+      {
+        ul: [
+          '氏名',
+          'メールアドレス',
+          '生年月日',
+          '電話番号',
+          '性別',
+          '住所',
+          '職業・勤務先情報',
+          '職業・勤務先情報（キャリアコンサルタント等のサービス利用時）',
+          'その他当社が定める入力フォームにユーザーが入力する情報',
+        ],
+      },
+      { h: '(2) ユーザーが本サービスを利用するにあたって、当社が収集する情報' },
+      {
+        p: '当社は、サイトの分析と改善のために、本サービスへのアクセス状況やそのご利用方法に関する情報（以下の情報を含みます。）を収集することがあります。',
+      },
+      { ul: ['端末情報', 'ログ情報', 'Cookie及び匿名ID', '位置情報', 'ユーザーの購入金額、履歴、サービス利用状況'] },
     ],
   },
   {
     title: '利用目的',
-    body: ['当社は、取得した個人情報を以下の目的の範囲内で利用します。'],
-    items: [
-      'お問い合わせ・ご相談への回答およびご連絡のため',
-      '不動産営業代行業、人材広告代理業、キッチンカー事業、美容室など当社事業に関するサービスの提供のため',
-      'イベント・キャンペーン等のご案内のため',
-      'サービスの改善および新たなサービスの検討のため',
-      '取材・メディア掲載等のご依頼への対応のため',
-      'その他、上記の利用目的に付随する目的のため',
+    blocks: [
+      { p: '2-1 利用者情報は、2-2及び2-3の目的で利用するものとします。' },
+      { p: '2-2 本サービスの提供にかかわる利用者情報の具体的な利用目的は以下のとおりです。' },
+      {
+        ul: [
+          '本サービスに関する登録の受付、本人確認、利用料金の計算等本サービスの提供、維持、保護及び改善のため',
+          '当社がユーザーに提供する（今後新たに提供するものを含みます。）サービスの提供、管理、維持及び改善のため',
+          '本サービスに関するご案内、お問い合わせ等への対応のため',
+          '本サービスに関する当社の規約、ポリシー等（以下、「規約等」といいます。）に違反する行為に対する対応のため',
+          '本サービスに関する規約等の変更などを通知するため',
+          '上記の利用目的に付随する利用目的のため',
+        ],
+      },
+      { p: '2-3 上記2-2以外の利用目的は以下のとおりです。' },
+      { h: '(1) 本サービスに関連して、個人を識別できない形式に加工した統計データを作成するため' },
+      { ul: ['端末情報、ログ情報、Cookie及び匿名ID、位置情報'] },
+      { h: '(2) 当社又は第三者の広告の配信または表示のため' },
+      { ul: ['端末情報、ログ情報、Cookie及び匿名ID、位置情報'] },
+      { h: '(3) その他マーケティングに利用するため' },
+      { ul: ['氏名、メールアドレス、生年月日、電話番号、性別', 'その他当社が定める入力フォームにユーザーが入力する情報'] },
     ],
   },
   {
-    title: '第三者への提供',
-    body: ['当社は、次の場合を除き、ご本人の同意を得ることなく個人情報を第三者に提供しません。'],
-    items: [
-      '法令に基づく場合',
-      '人の生命、身体または財産の保護のために必要があり、ご本人の同意を得ることが困難な場合',
-      '公衆衛生の向上または児童の健全な育成の推進のために特に必要があり、ご本人の同意を得ることが困難な場合',
-      '国の機関もしくは地方公共団体またはその委託を受けた者が法令の定める事務を遂行することに協力する必要がある場合',
+    title: '通知・公表又は同意取得の方法、利用中止要請の方法',
+    blocks: [
+      {
+        p: 'ユーザーは、本サービスの所定の手続きを行うことにより、利用者情報の全部又は一部についてその利用の停止を求めることができ、この場合、当社は速やかに、当社の定めるところに従い、その利用を停止します。 なお利用者情報の項目によっては、その収集又は利用が本サービスの前提となるため、当社指定の方法により本サービスを退会した場合に限り、当社はその収集を停止します。',
+      },
     ],
   },
   {
-    title: '業務の委託',
-    body: [
-      '当社は、利用目的の達成に必要な範囲で、個人情報の取り扱いの全部または一部を外部に委託することがあります。この場合、委託先を適切に選定し、必要かつ適切な監督を行います。',
+    title: '第三者提供',
+    blocks: [
+      {
+        p: '当社は、利用者情報のうち、個人情報については、個人情報保護法その他の法令に基づき開示が認められる場合を除くほか、あらかじめユーザーの同意を得ないで第三者に提供しません。但し、次に掲げる場合はこの限りではありません。',
+      },
+      {
+        ul: [
+          '(1) 当社が利用目的の達成に必要な範囲内において個人情報の取扱いの全部又は一部を委託する場合',
+          '(2) 合併その他の事由による事業の承継に伴って個人情報が提供される場合',
+          '(3) 国の機関若しくは地方公共団体又はその委託を受けた者が法令の定める事務を遂行することに対して協力する必要がある場合であって、ユーザーの同意を得る事によって当該事務の遂行に支障を及ぼすおそれがある場合',
+          '(4) その他、個人情報保護法その他の法令で認められる場合',
+        ],
+      },
     ],
   },
   {
-    title: '安全管理措置',
-    body: [
-      '当社は、個人情報の漏えい、滅失または毀損の防止その他の安全管理のために、必要かつ適切な組織的・人的・物理的・技術的な措置を講じます。',
+    title: '個人情報の開示',
+    blocks: [
+      {
+        p: '5-1 当社は、ユーザーから個人情報保護法の定めに基づき個人情報の開示を求められたときは、ユーザーご本人からのご請求であることを確認の上で、ユーザーに対し、遅延無く開示を行います（当該個人情報が存在しないときにはその旨を通知いたします。）。但し、個人情報保護法その他の法令により、当社が開示の義務を負わない場合は、この限りではありません。',
+      },
+      { p: '5-2 なお、個人情報の開示につきましては、手数料（1件あたり1,000円（税別））を頂戴しておりますので、あらかじめご了承ください。' },
     ],
   },
   {
-    title: '開示・訂正・利用停止等のご請求',
-    body: [
-      'ご本人から個人情報の開示、訂正、追加、削除、利用停止または第三者提供の停止のご請求があった場合は、ご本人であることを確認したうえで、法令に従い遅滞なく対応します。ご請求は下記のお問い合わせ窓口までご連絡ください。',
+    title: '個人情報の訂正及び利用停止等',
+    blocks: [
+      {
+        p: '6-1 当社は、ユーザーから、(i)個人情報が真実でないという理由によって個人情報保護法の定めに基づきその内容の訂正を求められた場合、及び(ii)あらかじめ公表された利用目的の範囲を超えて取り扱われているという理由または偽りその他不正の手段により収集されたものであるという理由により、個人情報保護法の定めに基づきその利用の停止を求められた場合には、ユーザーご本人からのご請求であることを確認の上で遅延無く必要な調査を行い、その結果に基づき、個人情報の内容の訂正または利用停止を行い、その旨をユーザーに通知します。なお、合理的な理由について訂正または利用停止を行わない旨の決定をしたときは、ユーザーに対しその旨を通知いたします。',
+      },
+      {
+        p: '6-2 当社はユーザーから、ユーザーの個人情報について消去を求められた場合、当社が当該請求に応じる必要があると判断した場合は、ユーザーご本人からのご請求であることを確認の上で、個人情報の消去を行い、その旨をユーザーに通知します。',
+      },
+      { p: '6-3 個人情報保護法その他の法令により、当社が訂正等又は利用停止等の義務を負わない場合は、上記6-2の規定は適用されません。' },
     ],
   },
   {
-    title: 'Cookie等の利用',
-    body: [
-      '当社ウェブサイトでは、利便性の向上や利用状況の把握のため、Cookieおよび類似の技術を利用する場合があります。Cookieはブラウザの設定により無効にすることができますが、その場合は一部の機能がご利用いただけないことがあります。',
+    title: 'お問い合わせ窓口',
+    blocks: [
+      { p: 'ご意見、ご質問、苦情のお申出その他利用者情報の取扱いに関するお問い合わせは、下記の窓口までお願いいたします。' },
+      {
+        dl: [
+          { term: '会社名', value: '株式会社KIA' },
+          { term: '住所', value: '〒104-0061 東京都中央区銀座1-12-4 N&EBLD. 7階' },
+          { term: '電話番号', value: '090-6074-4482', href: 'tel:09060744482' },
+          { term: 'メールアドレス', value: 'tngcj4tm@gmail.com', href: 'mailto:tngcj4tm@gmail.com' },
+        ],
+      },
     ],
   },
   {
-    title: '外部サイトへのリンク',
-    body: [
-      '当社ウェブサイトには、プレスリリース配信サービスや当社運営の美容室サイトなど、外部サイトへのリンクが含まれます。リンク先における個人情報の取り扱いについては、各サイトの方針をご確認ください。',
-    ],
-  },
-  {
-    title: '本ポリシーの改定',
-    body: [
-      '当社は、法令の改正や事業内容の変更等に応じて、本ポリシーを改定することがあります。改定後の内容は、本ページに掲載した時点から効力を生じるものとします。',
+    title: 'プライバシーポリシーの変更手続',
+    blocks: [
+      {
+        p: '8-1 当社は、利用者情報の取扱いに関する運用状況を適宜見直し、継続的な改善に努めるものとし、必要に応じて、本ポリシーを変更する事があります。',
+      },
+      { p: '8-2 変更後の本ポリシーは、当社のホームページ（https://www.kick-in-answer.com/）に掲載いたします。' },
+      {
+        p: '8-3 重要な変更にあたってはお客様に対してわかりやすい方法にて改定内容を告知する場合がありますが、変更後に本サービスを使用された場合は、変更後の本ポリシーに同意いただいたものとみなします。',
+      },
     ],
   },
 ]
 
-const CONTACT = [
-  { label: 'Company', ja: '会社名', value: '株式会社KIA' },
-  { label: 'CEO', ja: '代表取締役', value: '谷口純也' },
-  { label: 'Address', ja: '所在地', value: '東京都品川区' },
-] as const
+const body = 'mincho text-[15px] md:text-base leading-[2.1] opacity-80'
+
+function ArticleBlock({ block }: { block: Block }) {
+  if ('h' in block) return <h3 className="mincho text-base md:text-lg tracking-[0.03em] mt-8 mb-3">{block.h}</h3>
+  if ('ul' in block)
+    return (
+      <ul className="mt-3 flex flex-col gap-2">
+        {block.ul.map((item) => (
+          <li key={item} className={`${body} leading-[1.9] flex gap-3`}>
+            <span aria-hidden className="opacity-50">—</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  if ('dl' in block)
+    return (
+      <dl className="mt-6 border-b border-paper/15">
+        {block.dl.map((row) => (
+          <div key={row.term} className="grid grid-cols-12 gap-4 py-4 border-t border-paper/15">
+            <dt className="mincho col-span-12 md:col-span-3 text-sm opacity-60">{row.term}</dt>
+            <dd className="mincho col-span-12 md:col-span-9 text-base md:text-lg break-all">
+              {row.href ? (
+                <a href={row.href} className="border-b border-paper/40 hover:border-paper transition-colors duration-500">
+                  {row.value}
+                </a>
+              ) : (
+                row.value
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )
+  return <p className={`${body} mt-4 first:mt-0`}>{block.p}</p>
+}
 
 export default function PrivacyPolicyPage() {
   return (
@@ -112,8 +200,9 @@ export default function PrivacyPolicyPage() {
             lines={['Privacy', <span key="i" className="italic">policy</span>]}
           />
           <FadeUp className="col-span-12 md:col-span-4 self-end mt-8 md:mt-0">
-            <p className="mincho text-base leading-[2.1] opacity-80">
-              株式会社KIA（以下「当社」）は、お客様からお預かりする個人情報の重要性を認識し、以下のとおりプライバシーポリシー（以下「本ポリシー」）を定め、適切な取り扱いと保護に努めます。
+            <p className="mincho text-[15px] leading-[2.1] opacity-80">
+              株式会社KIA（以下、「当社」といいます。）は、当社が提供する、小売事業、営業支援業、キャリアコンサルタント業、コンサル・マネジメント業、イベント業、美容業およびそれらに関連するサービス（以下、総称して「本サービス」といいます。）における、ユーザーの個人情報を含む利用者情報の取扱いについて、以下のとおりプライバシーポリシー（以下変更後のものを含め、「本ポリシー」といいます。）を定めます。
+              本サービスを利用するユーザーは本ポリシーに同意するものとします。
             </p>
           </FadeUp>
         </div>
@@ -126,59 +215,12 @@ export default function PrivacyPolicyPage() {
               </span>
               <div className="col-span-12 md:col-span-11">
                 <h2 className="mincho text-xl md:text-2xl tracking-[0.04em] mb-5">{a.title}</h2>
-                {a.body?.map((p) => (
-                  <p key={p} className="mincho text-[15px] md:text-base leading-[2.1] opacity-80">
-                    {p}
-                  </p>
+                {a.blocks.map((block, k) => (
+                  <ArticleBlock key={k} block={block} />
                 ))}
-                {a.items && (
-                  <ul className="mt-4 flex flex-col gap-2">
-                    {a.items.map((item) => (
-                      <li key={item} className="mincho text-[15px] md:text-base leading-[1.9] opacity-80 flex gap-3">
-                        <span aria-hidden className="opacity-50">—</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </div>
             </FadeUp>
           ))}
-
-          {/* お問い合わせ窓口 */}
-          <FadeUp className="grid grid-cols-12 gap-4 py-10 border-t border-paper/15">
-            <span className="label col-span-12 md:col-span-1 tabular-nums opacity-60">
-              {String(ARTICLES.length + 1).padStart(2, '0')}
-            </span>
-            <div className="col-span-12 md:col-span-11">
-              <h2 className="mincho text-xl md:text-2xl tracking-[0.04em] mb-5">お問い合わせ窓口</h2>
-              <p className="mincho text-[15px] md:text-base leading-[2.1] opacity-80 mb-6">
-                本ポリシーおよび個人情報の取り扱いに関するお問い合わせは、下記までご連絡ください。
-              </p>
-              <dl className="border-b border-paper/15 mb-8">
-                {CONTACT.map((c) => (
-                  <div key={c.label} className="grid grid-cols-12 gap-4 py-4 border-t border-paper/15">
-                    <dt className="label col-span-4 md:col-span-3">
-                      {c.label}:
-                      <span className="block opacity-50 mincho normal-case tracking-normal mt-1">{c.ja}</span>
-                    </dt>
-                    <dd className="mincho col-span-8 md:col-span-9 text-lg">{c.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Link
-                href="/#contact"
-                className="roll-host self-start inline-flex items-center gap-4 bg-paper text-ink rounded-full px-8 py-4 label hover:scale-[1.03] transition-transform duration-500"
-              >
-                <Roll>Contact — お問い合わせフォーム</Roll>
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-          </FadeUp>
-
-          <p className="label text-right opacity-60 py-6 border-t border-paper/15">
-            制定日：{ESTABLISHED}
-          </p>
         </div>
       </main>
 
