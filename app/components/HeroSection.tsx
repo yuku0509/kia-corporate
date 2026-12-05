@@ -52,10 +52,6 @@ export function HeroSection() {
       const left = (r.width - w) / 2
       return { t: bottom - h, r: r.width - left - w, b: r.height - bottom, l: left, W: r.width, H: r.height }
     }
-    const smallInset = () => {
-      const s = smallRect()
-      return `inset(${s.t}px ${s.r}px ${s.b}px ${s.l}px)`
-    }
     // 中心に潰れた状態（読み込み前）
     const closedInset = () => {
       const s = smallRect()
@@ -86,13 +82,19 @@ export function HeroSection() {
             refreshPriority: 2,
           },
         })
+        // 写真枠は最初は閉じたまま。スクロールで中心から一気に全画面へ広がる
         .fromTo(
           frame,
-          { clipPath: smallInset },
-          { clipPath: 'inset(0px 0px 0px 0px)', ease: 'power2.inOut', duration: 1, immediateRender: false },
-          0
+          { clipPath: closedInset },
+          { clipPath: 'inset(0px 0px 0px 0px)', ease: 'expo.out', duration: 0.9, immediateRender: false },
+          0.1
         )
-        .to(imgRef.current, { scale: 1, ease: 'none', duration: 1 }, 0)
+        .fromTo(
+          imgRef.current,
+          { scale: 1.6 },
+          { scale: 1, ease: 'power3.out', duration: 1, immediateRender: false },
+          0.1
+        )
         .to('[data-word="kick"]', { xPercent: -130, ease: 'power2.in', duration: 0.8 }, 0)
         .to('[data-word="in"]', { xPercent: 160, ease: 'power2.in', duration: 0.8 }, 0)
         .to('[data-word="answer"]', { xPercent: 110, yPercent: 40, ease: 'power2.in', duration: 0.8 }, 0.05)
@@ -111,8 +113,6 @@ export function HeroSection() {
         gsap
           .timeline({ onComplete: onIntroDone })
           .to('[data-char]', { yPercent: 0, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: 0.035 })
-          .to(frame, { clipPath: smallInset(), duration: 1.6, ease: 'expo.inOut' }, 0.15)
-          .to(imgRef.current, { scale: 1.25, duration: 2.2, ease: 'expo.out' }, 0.15)
           .to('[data-hero-fade]', { opacity: 1, y: 0, duration: 1, ease: 'power2.out', stagger: 0.06 }, 0.9)
       }
       window.addEventListener('kia:ready', play, { once: true })
@@ -133,7 +133,7 @@ export function HeroSection() {
     if (fine) window.addEventListener('mousemove', onMove)
 
     const onResize = () => {
-      if (!introDone) gsap.set(frame, { clipPath: smallInset() })
+      if (!introDone) gsap.set(frame, { clipPath: closedInset() })
     }
     window.addEventListener('resize', onResize)
 
