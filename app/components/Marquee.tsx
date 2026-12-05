@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useLenis } from './LenisProvider'
 
-const ITEMS = ['Kick In Answer', '答えは、蹴り込んだ先にある', 'Real Estate', 'Recruitment Ads', 'Kitchen Car', 'Hair Salon']
+// 「Kick In Answer」だけを、細身の明朝体（イタリック）と細いサンセリフで交互に流す
+const REPEAT = 4
 
 // スクロール速度で加速し、スクロール方向に合わせて流れる向きも反転する
 export function Marquee() {
@@ -34,21 +35,17 @@ export function Marquee() {
 
   const row = (
     <div className="flex items-center shrink-0">
-      {ITEMS.map((t, i) => (
-        <span key={t} className="flex items-center">
-          {/* 英字は水彩ペイントと中抜きを交互に、日本語は明朝 */}
-          <span
-            className={
-              /[^\x00-\x7F]/.test(t)
-                ? 'mincho text-[0.62em] tracking-[0.06em]'
-                : i % 2 === 0
-                  ? 'display italic'
-                  : 'display outline-text'
-            }
-          >
-            {t}
-          </span>
-          <span className="mx-[0.5em] text-[0.4em]">✺</span>
+      {Array.from({ length: REPEAT }, (_, i) => (
+        <span key={i} className="flex items-center">
+          {i % 2 === 0 ? (
+            <span className="font-serif italic tracking-[-0.01em]">Kick In Answer</span>
+          ) : (
+            <span className="font-sans font-extralight uppercase tracking-[0.22em] text-[0.72em] text-paper/55">
+              Kick In Answer
+            </span>
+          )}
+          {/* 区切りは細い線 */}
+          <span className="mx-[0.6em] block w-[1.2em] h-px bg-paper/35" />
         </span>
       ))}
     </div>
@@ -57,8 +54,8 @@ export function Marquee() {
   return (
     <div
       aria-hidden
-      className="overflow-hidden border-y border-paper/15 py-6 whitespace-nowrap"
-      style={{ fontSize: 'clamp(3rem, 9vw, 9rem)', lineHeight: 1 }}
+      className="overflow-hidden border-y border-paper/15 py-8 md:py-10 whitespace-nowrap text-paper/90"
+      style={{ fontSize: 'clamp(2.5rem, 7vw, 7rem)', lineHeight: 1 }}
     >
       <div ref={trackRef} className="flex w-max">
         {row}
