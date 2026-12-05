@@ -6,8 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const HERO_IMAGE =
-  'radial-gradient(45% 55% at 72% 28%, #ffc29e 0%, #ff6a2b 35%, transparent 70%), radial-gradient(60% 60% at 18% 85%, #7a8cff 0%, transparent 70%), linear-gradient(165deg, #2b4bff 0%, #1d3cf0 45%, #0b1640 100%)'
+const HERO_IMAGE = 'radial-gradient(70% 60% at 42% 30%, #c4c2bc 0%, #5e5d59 38%, #121211 80%)'
 
 // 1文字ずつマスクの下からせり上がる
 function Chars({ text, className = '' }: { text: string; className?: string }) {
@@ -27,6 +26,7 @@ function Chars({ text, className = '' }: { text: string; className?: string }) {
  * - 読み込み後：文字が1字ずつ立ち上がり、中央の写真枠が開く
  * - マウス：写真の中身と文字がわずかに逆方向へ動く
  * - スクロール（pin）：写真枠が全画面まで広がり、文字は左右へ割れて飛ぶ。
+ *   文字は mix-blend-difference なので、写真に重なった部分だけ白く反転する
  * - 全画面になったところでステートメントが出る
  */
 export function HeroSection() {
@@ -150,10 +150,10 @@ export function HeroSection() {
       className="relative h-[100svh] bg-paper flex flex-col justify-end px-4 md:px-8 pb-6 overflow-hidden select-none"
     >
       {/* Photo — full-bleed layer, shown through a clip-path window */}
-      <div ref={frameRef} className="absolute inset-0 bg-cobalt overflow-hidden" style={{ clipPath: 'inset(50% 50% 50% 50%)' }}>
+      <div ref={frameRef} className="absolute inset-0 bg-ink overflow-hidden" style={{ clipPath: 'inset(50% 50% 50% 50%)' }}>
         <div ref={imgRef} className="absolute -inset-[4%]" style={{ background: HERO_IMAGE }} />
         {/* Statement — appears once the photo fills the screen */}
-        <div className="absolute inset-x-4 md:inset-x-8 bottom-10 md:bottom-14 text-white grid grid-cols-12 gap-4 items-end">
+        <div className="absolute inset-x-4 md:inset-x-8 bottom-10 md:bottom-14 text-paper grid grid-cols-12 gap-4 items-end">
           <p className="label col-span-12 md:col-span-3 overflow-hidden mb-4 md:mb-0">
             <span data-hero-statement className="block">(Statement)</span>
           </p>
@@ -162,18 +162,16 @@ export function HeroSection() {
               <span data-hero-statement className="block">答えは、</span>
             </span>
             <span className="block overflow-hidden">
-              <span data-hero-statement className="block">
-                蹴り込んだ<span className="text-tangerine">先</span>にある。
-              </span>
+              <span data-hero-statement className="block">蹴り込んだ先にある。</span>
             </span>
           </p>
         </div>
       </div>
 
-      {/* Display type */}
+      {/* Display type — difference blend: 写真と重なる部分だけ白く反転 */}
       <h1
         data-hero-type
-        className="display relative text-cobalt pointer-events-none"
+        className="display relative text-paper mix-blend-difference pointer-events-none"
         style={{ fontSize: 'clamp(5rem, 21vw, 24rem)' }}
         aria-label="Kick In Answer"
       >
@@ -186,12 +184,12 @@ export function HeroSection() {
           </span>
         </span>
         <span data-word="answer" className="block text-right">
-          <Chars text="Answer" className="italic text-tangerine" />
+          <Chars text="Answer" className="italic" />
         </span>
       </h1>
 
       {/* Spinning badge */}
-      <div data-hero-fade className="hidden md:block absolute left-8 bottom-[24%] w-36 h-36 text-tangerine" aria-hidden>
+      <div data-hero-fade className="hidden md:block absolute left-8 bottom-[24%] w-36 h-36 text-ink" aria-hidden>
         <svg viewBox="0 0 100 100" className="w-full h-full animate-[spin_18s_linear_infinite]">
           <defs>
             <path id="hero-badge" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" />
@@ -200,11 +198,11 @@ export function HeroSection() {
             <textPath href="#hero-badge">KICK IN ANSWER ✺ SCROLL TO EXPLORE ✺</textPath>
           </text>
         </svg>
-        <span className="absolute inset-[30%] rounded-full bg-tangerine text-white flex items-center justify-center display italic text-3xl">↓</span>
+        <span className="absolute inset-0 flex items-center justify-center display italic text-4xl">↓</span>
       </div>
 
       {/* Meta row */}
-      <div className="label relative grid grid-cols-2 md:grid-cols-12 gap-4 mt-6 border-t border-ink/15 pt-3">
+      <div className="label relative grid grid-cols-2 md:grid-cols-12 gap-4 mt-6 border-t border-ink/20 pt-3">
         <span data-hero-fade className="md:col-span-2">(Est.) Tokyo, JP</span>
         <span data-hero-fade className="md:col-span-4 mincho normal-case text-[15px] tracking-normal">
           答えは、蹴り込んだ先にある。
@@ -214,7 +212,7 @@ export function HeroSection() {
           <br />
           Kitchen Car, Hair Salon
         </span>
-        <span data-hero-fade className="md:col-span-2 text-right text-tangerine">Scroll ↓</span>
+        <span data-hero-fade className="md:col-span-2 text-right">Scroll ↓</span>
       </div>
     </section>
   )

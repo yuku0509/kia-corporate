@@ -26,13 +26,6 @@ const PILLARS = [
   },
 ] as const
 
-// 白・青・オレンジの3枚で並べる
-const PILLAR_STYLES = [
-  'bg-mist text-ink',
-  'bg-cobalt text-white',
-  'bg-tangerine text-white',
-] as const
-
 export function PhilosophySection() {
   return (
     <section id="philosophy" className="px-4 md:px-8 py-24 md:py-28">
@@ -54,21 +47,21 @@ export function PhilosophySection() {
             </>,
             '蹴り込んだ先にだけ、',
             <>
-              答えは<span className="display italic text-gradient text-[1.15em] px-[0.1em]">kick in</span>する。
+              答えは<span className="display italic text-[1.15em] px-[0.1em]">kick in</span>する。
             </>,
           ]}
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-20 md:mt-28">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-x-4 mt-20 md:mt-28">
         {PILLARS.map((p, i) => (
-          <FadeUp key={p.index} delay={i * 0.1} className={`rounded-3xl p-6 md:p-8 pb-12 ${PILLAR_STYLES[i]}`}>
+          <FadeUp key={p.index} delay={i * 0.1} className="border-t border-ink/20 pt-4 pb-12">
             <div className="label flex justify-between mb-10">
               <span>({p.index})</span>
-              <span className="display italic normal-case tracking-normal text-3xl">{p.en}</span>
+              <span className="opacity-60">{p.en}</span>
             </div>
             <h3 className="mincho text-2xl md:text-3xl mb-6 tracking-[0.04em]">{p.title}</h3>
-            <p className="mincho text-base leading-[2.1] opacity-80 max-w-sm">{p.body}</p>
+            <p className="mincho text-base leading-[2.1] opacity-75 max-w-sm">{p.body}</p>
           </FadeUp>
         ))}
       </div>

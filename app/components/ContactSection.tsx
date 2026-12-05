@@ -8,7 +8,7 @@ const FIELDS = [
 ] as const
 
 const input =
-  'mincho w-full bg-transparent border-b border-ink/20 py-4 text-lg placeholder:text-ink/30 outline-none focus:border-tangerine transition-colors duration-500'
+  'mincho w-full bg-transparent border-b border-ink/25 py-4 text-lg placeholder:text-ink/30 outline-none focus:border-ink transition-colors duration-500'
 
 export function ContactSection() {
   return (
@@ -17,7 +17,7 @@ export function ContactSection() {
 
       <Lines
         className="display text-[clamp(4.5rem,17vw,19rem)] mb-20 md:mb-32"
-        lines={['Let’s', <span key="i" className="italic pl-[1em]"><span className="text-gradient pr-[0.08em]">kick in.</span></span>]}
+        lines={['Let’s', <span key="i" className="italic pl-[1em]">kick in.</span>]}
       />
 
       <div className="grid grid-cols-12 gap-4">
@@ -47,7 +47,7 @@ export function ContactSection() {
 
           <button
             type="submit"
-            className="roll-host self-start flex items-center gap-4 bg-tangerine text-white rounded-full px-8 py-4 label shadow-[0_12px_30px_-10px_rgba(255,106,43,0.7)] hover:bg-cobalt hover:shadow-[0_12px_30px_-10px_rgba(29,60,240,0.7)] hover:scale-[1.03] transition-[transform,background-color,box-shadow] duration-500"
+            className="roll-host self-start flex items-center gap-4 bg-ink text-paper rounded-full px-8 py-4 label hover:scale-[1.03] transition-transform duration-500"
           >
             <Roll>Send — 送信する</Roll>
             <span>→</span>

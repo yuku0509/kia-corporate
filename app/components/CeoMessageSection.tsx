@@ -27,7 +27,7 @@ export function CeoMessageSection() {
         <div className="col-span-12 md:col-start-6 md:col-span-7">
           <Lines
             className="display text-[clamp(3rem,7.5vw,7.5rem)] mb-6"
-            lines={['Stop searching.', <span key="i" className="italic text-gradient">Kick in.</span>]}
+            lines={['Stop searching.', <span key="i" className="italic">Kick in.</span>]}
           />
           <Lines
             className="mincho text-[clamp(1.25rem,2.2vw,2rem)] tracking-[0.04em] mb-20"
@@ -43,7 +43,7 @@ export function CeoMessageSection() {
           </div>
 
           <FadeUp className="mt-16 max-w-xl">
-            <p className="label text-right text-cobalt">代表取締役 谷口純也</p>
+            <p className="label text-right opacity-60">代表取締役 谷口純也</p>
           </FadeUp>
         </div>
       </div>

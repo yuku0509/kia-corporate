@@ -54,14 +54,11 @@ export function Loader() {
   return (
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[9980] bg-cobalt text-white flex items-end justify-between px-4 md:px-8 pb-6"
+      className="fixed inset-0 z-[9980] bg-ink text-paper flex items-end justify-between px-4 md:px-8 pb-6"
       style={{ clipPath: 'inset(0% 0% 0% 0%)' }}
     >
       <span className="overflow-hidden label">
-        <span data-loader-text className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-tangerine" />
-          KIA — Kick In Answer
-        </span>
+        <span data-loader-text className="block">KIA — Kick In Answer</span>
       </span>
       <span className="overflow-hidden">
         <span
