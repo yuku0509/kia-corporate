@@ -18,7 +18,7 @@ export function CeoMessageSection() {
       <div className="grid grid-cols-12 gap-4">
         {/* Portrait */}
         <div className="col-span-12 md:col-span-4 md:sticky md:top-24 self-start mb-16 md:mb-0">
-          <Frame src="/images/ceo/portrait.jpg" alt="代表取締役 谷口純也" tone={1} caption="(Portrait)" className="w-full max-w-sm" />
+          <Frame src="/images/ceo/portrait.jpg" alt="代表取締役 谷口純也" tone={1} className="w-full max-w-sm" />
           <div className="label grid grid-cols-2 gap-4 mt-3">
             <span>Junya Taniguchi</span>
             <span className="opacity-60">(Representative Director)</span>
