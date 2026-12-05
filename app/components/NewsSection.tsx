@@ -6,7 +6,6 @@ import { FadeUp, Lines, SectionHead } from './ui'
 const NEWS = [
   { date: '2026.12.01', category: 'Company', title: 'コーポレートサイトをリニューアルしました' },
   { date: '2026.11.15', category: 'Business', title: 'キッチンカー事業の出店エリアを拡大しました' },
-  { date: '2026.10.20', category: 'Recruit', title: '事業開発マネージャーの募集を開始しました' },
   { date: '2026.09.05', category: 'Business', title: '美容室事業の新店舗をオープンしました' },
 ] as const
 

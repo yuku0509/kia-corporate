@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useLenis } from './LenisProvider'
 
-// 「Kick In Answer」だけを、細身の明朝体（イタリック）と細いサンセリフで交互に流す
+// 「Kick In Answer」だけを、細身のセリフ体（イタリック）に統一して流す
 const REPEAT = 4
 
 // スクロール速度で加速し、スクロール方向に合わせて流れる向きも反転する
@@ -37,13 +37,7 @@ export function Marquee() {
     <div className="flex items-center shrink-0">
       {Array.from({ length: REPEAT }, (_, i) => (
         <span key={i} className="flex items-center">
-          {i % 2 === 0 ? (
-            <span className="font-serif italic tracking-[-0.01em]">Kick In Answer</span>
-          ) : (
-            <span className="font-sans font-extralight uppercase tracking-[0.22em] text-[0.72em] text-paper/55">
-              Kick In Answer
-            </span>
-          )}
+          <span className="font-serif italic tracking-[-0.01em]">Kick In Answer</span>
           {/* 区切りは細い線 */}
           <span className="mx-[0.6em] block w-[1.2em] h-px bg-paper/35" />
         </span>

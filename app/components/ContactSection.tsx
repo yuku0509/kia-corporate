@@ -13,7 +13,7 @@ const input =
 export function ContactSection() {
   return (
     <section id="contact" className="px-4 md:px-8 py-24 md:py-28">
-      <SectionHead index="08" en="Contact" ja="お問い合わせ" />
+      <SectionHead index="07" en="Contact" ja="お問い合わせ" />
 
       <Lines
         className="display text-[clamp(3.5rem,12vw,13rem)] mb-20 md:mb-32"
@@ -23,7 +23,7 @@ export function ContactSection() {
       <div className="grid grid-cols-12 gap-4">
         <div className="col-span-12 md:col-span-4 mb-12 md:mb-0">
           <p className="mincho text-base leading-[2.1] opacity-70 max-w-xs">
-            事業に関するご相談、取材・メディアのご依頼、採用に関するお問い合わせはこちらからお気軽にご連絡ください。
+            事業に関するご相談、取材・メディアのご依頼はこちらからお気軽にご連絡ください。
           </p>
         </div>
 

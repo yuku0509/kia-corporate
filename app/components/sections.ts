@@ -40,8 +40,7 @@ export const CATEGORIES: Category[] = [
     ja: 'お問い合わせ',
     tone: 3,
     items: [
-      { id: 'recruit', index: '07', en: 'Recruit', ja: '採用情報' },
-      { id: 'contact', index: '08', en: 'Contact', ja: 'お問い合わせ' },
+      { id: 'contact', index: '07', en: 'Contact', ja: 'お問い合わせ' },
     ],
   },
 ]

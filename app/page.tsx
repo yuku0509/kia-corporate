@@ -8,7 +8,6 @@ import { Marquee } from './components/Marquee'
 import { CeoMessageSection } from './components/CeoMessageSection'
 import { ServiceSection } from './components/ServiceSection'
 import { MembersSection } from './components/MembersSection'
-import { RecruitSection } from './components/RecruitSection'
 import { CompanySection } from './components/CompanySection'
 import { NewsSection } from './components/NewsSection'
 import { ContactSection } from './components/ContactSection'
@@ -29,7 +28,6 @@ export default function Home() {
         <CompanySection />
         <ServiceSection />
         <NewsSection />
-        <RecruitSection />
         <ContactSection />
       </main>
 
