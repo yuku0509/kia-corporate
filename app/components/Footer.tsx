@@ -17,7 +17,6 @@ export function Footer() {
         </div>
         <div className="md:col-span-2 flex flex-col gap-1">
           <span className="opacity-50 mb-2">Links:</span>
-          <Link href="/about-ceo" className="roll-host"><Roll>About CEO</Roll></Link>
           <Link href="/privacy-policy" className="roll-host"><Roll>Privacy Policy</Roll></Link>
         </div>
         <div className="md:col-span-2 flex flex-col gap-1">
