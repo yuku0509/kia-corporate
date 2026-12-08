@@ -31,7 +31,7 @@ export function Footer() {
         </div>
       </div>
 
-      <p className="display text-center leading-[0.78] tracking-[-0.04em]" style={{ fontSize: '38vw' }} aria-hidden>
+      <p className="display text-center leading-[0.78] tracking-[-0.04em]" style={{ fontSize: 'clamp(5rem, 18vw, 17rem)' }} aria-hidden>
         KIA
       </p>
 
