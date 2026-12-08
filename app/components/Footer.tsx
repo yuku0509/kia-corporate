@@ -1,13 +1,14 @@
 'use client'
 
 import Link from 'next/link'
+import { SOCIALS } from './socials'
 import { Roll } from './ui'
 
 export function Footer() {
   return (
     <footer className="bg-ink text-paper px-4 md:px-8 pt-20 pb-6 overflow-hidden border-t border-paper/15">
       <div className="label grid grid-cols-2 md:grid-cols-12 gap-4 mb-20">
-        <div className="md:col-start-7 md:col-span-2 flex flex-col gap-1">
+        <div className="md:col-start-5 md:col-span-2 flex flex-col gap-1">
           <span className="opacity-50 mb-2">Location:</span>
           <span>Shinagawa,</span>
           <span>Tokyo, Japan</span>
@@ -19,6 +20,14 @@ export function Footer() {
         <div className="md:col-span-2 flex flex-col gap-1">
           <span className="opacity-50 mb-2">Contact:</span>
           <Link href="/#contact" className="roll-host"><Roll>Form</Roll></Link>
+        </div>
+        <div className="md:col-span-2 flex flex-col gap-1">
+          <span className="opacity-50 mb-2">Follow:</span>
+          {SOCIALS.map((s) => (
+            <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="roll-host">
+              <Roll>{`${s.label} ↗`}</Roll>
+            </a>
+          ))}
         </div>
       </div>
 

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { FadeUp, Frame, Lines, SectionHead } from './ui'
+import { SOCIALS } from './socials'
+import { FadeUp, Frame, Lines, Roll, SectionHead } from './ui'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -46,6 +47,22 @@ export function CeoMessageSection() {
           </div>
 
           <Signature />
+
+          {/* 代表の発信（Instagram・note） */}
+          <FadeUp className="mt-12 max-w-xl flex justify-end gap-3">
+            {SOCIALS.map((s) => (
+              <a
+                key={s.href}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="roll-host label inline-flex items-center gap-3 rounded-full border border-paper/30 px-5 py-2.5 transition-[background-color,color,border-color] duration-500 hover:bg-paper hover:text-ink hover:border-paper"
+              >
+                <Roll>{s.label}</Roll>
+                <span aria-hidden>↗</span>
+              </a>
+            ))}
+          </FadeUp>
         </div>
       </div>
     </section>
